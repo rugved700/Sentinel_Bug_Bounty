@@ -230,7 +230,7 @@ export default function OrganizationOverviewPage() {
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <Link
                     href="/organization/programs"
-                    className="flex flex-col justify-between rounded-[14px] border border-slate-200/80 bg-white/75 p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-accent-soft/50"
+                    className="flex flex-col justify-between rounded-[14px] border border-border/75 bg-white p-4 transition-colors duration-150 hover:border-accent/45 hover:bg-accent-soft/35"
                   >
                     <Layers className="h-5 w-5 text-accent" aria-hidden="true" />
                     <div className="mt-3">
@@ -240,7 +240,7 @@ export default function OrganizationOverviewPage() {
                   </Link>
                   <Link
                     href="/organization/members"
-                    className="flex flex-col justify-between rounded-[14px] border border-slate-200/80 bg-white/75 p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-accent-soft/50"
+                    className="flex flex-col justify-between rounded-[14px] border border-border/75 bg-white p-4 transition-colors duration-150 hover:border-accent/45 hover:bg-accent-soft/35"
                   >
                     <Users className="h-5 w-5 text-accent" aria-hidden="true" />
                     <div className="mt-3">
@@ -250,7 +250,7 @@ export default function OrganizationOverviewPage() {
                   </Link>
                   <Link
                     href="/organization/audit"
-                    className="flex flex-col justify-between rounded-[14px] border border-slate-200/80 bg-white/75 p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-accent-soft/50"
+                    className="flex flex-col justify-between rounded-[14px] border border-border/75 bg-white p-4 transition-colors duration-150 hover:border-accent/45 hover:bg-accent-soft/35"
                   >
                     <History className="h-5 w-5 text-accent" aria-hidden="true" />
                     <div className="mt-3">
@@ -260,7 +260,7 @@ export default function OrganizationOverviewPage() {
                   </Link>
                   <Link
                     href="/organization/settings"
-                    className="flex flex-col justify-between rounded-[14px] border border-slate-200/80 bg-white/75 p-4 transition-colors duration-150 hover:border-accent/40 hover:bg-accent-soft/50"
+                    className="flex flex-col justify-between rounded-[14px] border border-border/75 bg-white p-4 transition-colors duration-150 hover:border-accent/45 hover:bg-accent-soft/35"
                   >
                     <Settings className="h-5 w-5 text-accent" aria-hidden="true" />
                     <div className="mt-3">

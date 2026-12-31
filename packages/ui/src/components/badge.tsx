@@ -10,7 +10,7 @@ export interface StatusBadgeProps {
 const TONE_STYLES: Record<NonNullable<StatusBadgeProps['tone']>, { classes: string; symbol: string }> =
   {
     neutral: {
-      classes: 'border-slate-300/80 bg-white/75 text-foreground',
+      classes: 'border-border bg-white text-foreground',
       symbol: '●',
     },
     info: {

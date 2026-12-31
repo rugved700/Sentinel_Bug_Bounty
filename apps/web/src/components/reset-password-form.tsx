@@ -127,7 +127,7 @@ export function ResetPasswordForm() {
         </AlertBanner>
         <Link
           href="/login"
-          className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] motion-reduce:transform-none"
+          className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover motion-reduce:transform-none"
         >
           Go to sign in
         </Link>
@@ -213,7 +213,7 @@ export function ResetPasswordForm() {
         ) : null}
       </div>
 
-      <p className="border-t border-accent/15 pt-4 text-center text-sm text-muted">
+      <p className="border-t border-border/75 pt-4 text-center text-sm text-muted">
         Need a new token?{' '}
         <Link
           href="/forgot-password"

@@ -89,7 +89,7 @@ export function SignupForm({ audience }: SignupFormProps) {
           </div>
         </AlertBanner>
 
-        <div className="flex flex-col gap-3 rounded-[16px] border border-white/85 bg-white/75 p-4 text-sm text-muted">
+        <div className="flex flex-col gap-3 rounded-[16px] border border-border/75 bg-canvas/70 p-4 text-sm text-muted">
           <div className="flex items-center gap-2 font-semibold text-foreground">
             <MailCheck className="h-4 w-4 text-accent" aria-hidden="true" />
             <span>Next step: verify your email</span>
@@ -100,7 +100,7 @@ export function SignupForm({ audience }: SignupFormProps) {
           </p>
           <Link
             href={verifyHref}
-            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] motion-reduce:transform-none"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover motion-reduce:transform-none"
           >
             Go to email verification
           </Link>
@@ -123,7 +123,7 @@ export function SignupForm({ audience }: SignupFormProps) {
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {bannerError ? <AlertBanner tone="error">{bannerError}</AlertBanner> : null}
 
-      <p className="rounded-[14px] border border-white/85 bg-white/75 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+      <p className="rounded-[14px] border border-border/75 bg-canvas/70 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
         Selecting <strong className="text-foreground">{audience}</strong> only sets your next step
         after sign in (<span className="font-mono text-foreground">{nextPath}</span>). It grants no
         elevated roles automatically.
@@ -169,7 +169,7 @@ export function SignupForm({ audience }: SignupFormProps) {
         {busy ? 'Creating account…' : 'Create account'}
       </Button>
 
-      <p className="border-t border-accent/15 pt-4 text-center text-sm text-muted">
+      <p className="border-t border-border/75 pt-4 text-center text-sm text-muted">
         Already have an account?{' '}
         <Link
           href={`/login?next=${encodeURIComponent(nextPath)}`}

@@ -162,7 +162,7 @@ export default function ResearcherPublicProfilePage() {
                 />
               </div>
 
-              <div className="flex items-center gap-2.5 rounded-[14px] border border-slate-200/80 bg-white/75 px-3.5 py-3">
+              <div className="flex items-center gap-2.5 rounded-[14px] border border-border/75 bg-canvas/60 px-3.5 py-3">
                 <input
                   id="profile-public"
                   name="isPublic"

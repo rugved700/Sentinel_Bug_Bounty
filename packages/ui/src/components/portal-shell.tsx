@@ -138,7 +138,7 @@ export function PortalShell({
     <div className="flex flex-col gap-6 min-[860px]:flex-row min-[860px]:items-start">
       {/* Compact bar + drawer trigger below 860px */}
       <div className="min-[860px]:hidden">
-        <div className="flex items-center justify-between gap-3 rounded-[18px] border border-white/90 bg-white/80 px-4 py-3 shadow-[inset_0_1px_0_#fff,0_16px_40px_rgba(31,45,75,0.08)] backdrop-blur-md">
+        <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border/75 bg-white px-4 py-3 shadow-card">
           <div className="min-w-0 space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-display text-sm font-bold text-foreground">{title}</p>
@@ -166,16 +166,16 @@ export function PortalShell({
             <div
               aria-hidden="true"
               onClick={() => setDrawerOpen(false)}
-              className="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-foreground/30 backdrop-blur-[2px]"
             />
             <div
               id="portal-drawer-nav"
               role="dialog"
               aria-modal="true"
               aria-label={`${title} navigation drawer`}
-              className="relative z-10 flex h-full w-[min(86vw,300px)] flex-col overflow-y-auto border-r border-white/90 bg-white/95 p-4 shadow-[0_24px_60px_rgba(31,45,75,0.18)] backdrop-blur-xl"
+              className="relative z-10 flex h-full w-[min(86vw,300px)] flex-col overflow-y-auto border-r border-border/75 bg-white p-4 shadow-drawer"
             >
-              <div className="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-3">
+              <div className="flex items-start justify-between gap-2 border-b border-border/70 pb-3">
                 <div className="space-y-1.5">
                   {badge ? <StatusBadge label={badge.label} tone={badge.tone ?? 'info'} /> : null}
                   <div>
@@ -188,14 +188,14 @@ export function PortalShell({
                   type="button"
                   aria-label="Close portal navigation"
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[12px] border border-slate-200/80 bg-white/80 text-foreground transition-colors duration-150 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[12px] border border-border bg-white text-foreground transition-colors duration-150 hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
               {sidebarHeader ? (
-                <div className="border-b border-slate-200/80 py-3">{sidebarHeader}</div>
+                <div className="border-b border-border/70 py-3">{sidebarHeader}</div>
               ) : null}
 
               {renderNavList(navItems, `${title} drawer`, renderLink, () => setDrawerOpen(false))}
@@ -206,8 +206,8 @@ export function PortalShell({
 
       {/* Desktop sticky sidebar at >= 860px */}
       <aside className="hidden w-[240px] shrink-0 min-[860px]:sticky min-[860px]:top-24 min-[860px]:block">
-        <div className="rounded-[18px] border border-white/90 bg-white/80 p-4 shadow-[inset_0_1px_0_#fff,0_16px_40px_rgba(31,45,75,0.08)] backdrop-blur-md">
-          <div className="space-y-2 border-b border-slate-200/80 pb-3">
+        <div className="rounded-[18px] border border-border/75 bg-white p-4 shadow-card">
+          <div className="space-y-2 border-b border-border/70 pb-3">
             {badge ? <StatusBadge label={badge.label} tone={badge.tone ?? 'info'} /> : null}
             <div>
               <p className="font-display text-sm font-bold text-foreground">{title}</p>
@@ -216,7 +216,7 @@ export function PortalShell({
           </div>
 
           {sidebarHeader ? (
-            <div className="border-b border-slate-200/80 py-3">{sidebarHeader}</div>
+            <div className="border-b border-border/70 py-3">{sidebarHeader}</div>
           ) : null}
 
           {renderNavList(navItems, title, renderLink)}
@@ -261,7 +261,7 @@ export interface MetricCardProps {
 }
 
 const METRIC_ACCENTS = {
-  default: 'border-white/90 bg-white/80',
+  default: 'border-border/75 bg-white',
   success: 'border-emerald-300/70 bg-emerald-50/75',
   warning: 'border-amber-300/70 bg-amber-50/75',
   danger: 'border-rose-300/70 bg-rose-50/75',
@@ -272,7 +272,7 @@ export function MetricCard({ label, value, hint, icon, tone = 'default' }: Metri
   return (
     <div
       className={cn(
-        'rounded-[18px] border p-4 shadow-[inset_0_1px_0_#fff,0_12px_30px_rgba(31,45,75,0.06)] backdrop-blur-md',
+        'rounded-[18px] border p-4 shadow-card',
         METRIC_ACCENTS[tone],
       )}
     >
@@ -301,7 +301,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-slate-300/80 bg-white/75 px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-border bg-white px-6 py-10 text-center">
       {icon ? (
         <div
           className="mb-3 rounded-full border border-white/90 bg-white/90 p-3 text-muted shadow-sm"

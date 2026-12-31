@@ -7,7 +7,7 @@ const PROGRAM_TYPES = [
     description: 'A safe, official way to report problems.',
     who: 'Anyone',
     pay: 'No',
-    tint: 'tint-mint',
+    tint: 'tint-teal',
   },
   {
     name: 'Public bounty',
@@ -21,17 +21,17 @@ const PROGRAM_TYPES = [
     description: 'A smaller, chosen group tests sensitive systems.',
     who: 'By invitation',
     pay: 'Set by program',
-    tint: 'tint-rose',
+    tint: 'tint-lavender',
   },
 ] as const;
 
 const FLAW_TYPES = [
-  { code: 'ID', name: 'Broken access control', description: 'Seeing or changing another person’s data.', color: '#c7d0f5' },
-  { code: 'SQL', name: 'Injection', description: 'Input that makes a database or server run commands.', color: '#c4e7d8' },
-  { code: 'JS', name: 'Cross-site scripting', description: 'A script that runs in other users’ browsers.', color: '#f7eabb' },
-  { code: 'PW', name: 'Weak sign-in', description: 'Ways to take over an account or skip a check.', color: '#f4d2de' },
-  { code: 'KEY', name: 'Exposed secrets', description: 'Keys, passwords or private files left open.', color: '#d9ccf0' },
-  { code: 'CFG', name: 'Unsafe setup', description: 'Default settings or debug pages reachable online.', color: '#c5e3ee' },
+  { code: 'ID', name: 'Broken access control', description: 'Seeing or changing another person’s data.', tint: 'tint-peri' },
+  { code: 'SQL', name: 'Injection', description: 'Input that makes a database or server run commands.', tint: 'tint-teal' },
+  { code: 'JS', name: 'Cross-site scripting', description: 'A script that runs in other users’ browsers.', tint: 'tint-blue' },
+  { code: 'PW', name: 'Weak sign-in', description: 'Ways to take over an account or skip a check.', tint: 'tint-lavender' },
+  { code: 'KEY', name: 'Exposed secrets', description: 'Keys, passwords or private files left open.', tint: 'tint-peri' },
+  { code: 'CFG', name: 'Unsafe setup', description: 'Default settings or debug pages reachable online.', tint: 'tint-teal' },
 ] as const;
 
 const FOUR_MOMENTS = [
@@ -39,25 +39,21 @@ const FOUR_MOMENTS = [
     num: '1',
     title: 'Set the scope',
     description: 'The company proves ownership and says what may be tested.',
-    tint: 'tint-peri',
   },
   {
     num: '2',
     title: 'Send the report',
     description: 'The researcher adds steps and evidence.',
-    tint: 'tint-mint',
   },
   {
     num: '3',
     title: 'Review it',
     description: 'The team confirms it and rates how serious it is.',
-    tint: 'tint-butter',
   },
   {
     num: '4',
     title: 'Close the loop',
     description: 'The fix and any reward are recorded.',
-    tint: 'tint-peach',
   },
 ] as const;
 
@@ -87,7 +83,6 @@ const REPORT_STATUSES = [
 const SAMPLE_PROGRAMS = [
   {
     letter: 'N',
-    badgeBg: '#cfdded',
     tint: 'tint-peri',
     name: 'Northwind',
     kind: 'Public program',
@@ -96,8 +91,7 @@ const SAMPLE_PROGRAMS = [
   },
   {
     letter: 'H',
-    badgeBg: '#d5e5db',
-    tint: 'tint-mint',
+    tint: 'tint-teal',
     name: 'Harbor Health',
     kind: 'Disclosure only',
     scope: 'Patient portal',
@@ -105,8 +99,7 @@ const SAMPLE_PROGRAMS = [
   },
   {
     letter: 'K',
-    badgeBg: '#e8d8ee',
-    tint: 'tint-rose',
+    tint: 'tint-lavender',
     name: 'Kestrel Cloud',
     kind: 'Public program',
     scope: 'Billing web app',
@@ -131,7 +124,7 @@ export function HeroSection() {
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <Link
             href="/signup"
-            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] max-[760px]:w-full motion-reduce:transform-none"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover max-[760px]:w-full motion-reduce:transform-none"
           >
             Create demo account
           </Link>
@@ -157,14 +150,24 @@ export function HeroSection() {
             Invoice of another user opens by changing its ID
           </h2>
           <div className="grid grid-cols-4 gap-1.5 text-[12px] sm:text-[13px]">
-            <span className="border-t-4 border-accent pt-2 text-foreground">Submitted</span>
-            <span className="border-t-4 border-accent pt-2 text-foreground">Triage</span>
-            <span className="border-t-4 border-accent pt-2 font-semibold text-foreground">
+            <span className="text-foreground">
+              <span aria-hidden="true" className="mb-2 block h-1 rounded-full bg-brand-gradient" />
+              Submitted
+            </span>
+            <span className="text-foreground">
+              <span aria-hidden="true" className="mb-2 block h-1 rounded-full bg-brand-gradient" />
+              Triage
+            </span>
+            <span className="font-semibold text-foreground">
+              <span aria-hidden="true" className="mb-2 block h-1 rounded-full bg-brand-gradient" />
               Accepted
             </span>
-            <span className="border-t-4 border-accent/15 pt-2 text-muted">Resolved</span>
+            <span className="text-muted">
+              <span aria-hidden="true" className="mb-2 block h-1 rounded-full bg-border/80" />
+              Resolved
+            </span>
           </div>
-          <div className="mt-5 rounded-[14px] bg-white/75 p-4 font-mono text-[13px] leading-[1.8] text-foreground">
+          <div className="mt-5 rounded-[14px] border border-border/75 bg-white p-4 font-mono text-[13px] leading-[1.8] text-foreground">
             GET /invoices/1042 → 200
             <br />
             <span className="text-warn-text">expected 403: belongs to another account</span>
@@ -226,7 +229,7 @@ export function ProgramTypesSection() {
 
 export function FlawTypesSection() {
   return (
-    <div className="shape-band tint-peach px-6 py-20 sm:px-10 sm:py-24">
+    <div className="shape-band tint-pale px-6 py-20 sm:px-10 sm:py-24">
       <section aria-labelledby="flaw-types-heading" className="space-y-9">
         <div className="space-y-3">
           <h2
@@ -245,8 +248,7 @@ export function FlawTypesSection() {
             <div key={flaw.code} className="flex items-start gap-4">
               <span
                 aria-hidden="true"
-                className="shape-hex flex h-[50px] w-[56px] shrink-0 items-center justify-center font-mono text-[14px] font-semibold text-foreground"
-                style={{ backgroundColor: flaw.color }}
+                className={`shape-hex ${flaw.tint} flex h-[50px] w-[56px] shrink-0 items-center justify-center font-mono text-[14px] font-semibold text-foreground`}
               >
                 {flaw.code}
               </span>
@@ -289,12 +291,15 @@ export function FourMomentsSection() {
         {FOUR_MOMENTS.map((step) => (
           <li key={step.num}>
             <div className="flex items-center gap-3">
-              <span
-                className={`glass shape-hex ${step.tint} flex h-[58px] w-[64px] shrink-0 items-center justify-center font-display text-[18px] font-extrabold text-foreground`}
-              >
-                {step.num}
+              <span className="shape-hex flex h-[58px] w-[64px] shrink-0 items-center justify-center bg-brand-gradient p-[2.5px]">
+                <span className="shape-hex flex h-full w-full items-center justify-center bg-white font-display text-[18px] font-extrabold text-foreground">
+                  {step.num}
+                </span>
               </span>
-              <span aria-hidden="true" className="h-[2px] flex-1 bg-accent/20" />
+              <span
+                aria-hidden="true"
+                className="h-[2px] flex-1 rounded-full bg-brand-gradient opacity-45"
+              />
             </div>
             <h3 className="mt-5 font-display text-[20px] font-extrabold tracking-[-0.02em] text-foreground">
               {step.title}
@@ -313,7 +318,7 @@ export function GoodReportCard() {
       <h2 className="pr-12 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-[30px]">
         What a good report contains
       </h2>
-      <ul className="mt-4 divide-y divide-dashed divide-accent/25">
+      <ul className="mt-4 divide-y divide-dashed divide-border/80">
         {GOOD_REPORT_PARTS.map((part) => (
           <li key={part.title} className="py-3.5">
             <strong className="text-[15px] text-foreground">{part.title}</strong>
@@ -340,7 +345,7 @@ export function StatusTimeline() {
       <p className="mt-2 text-[13px] text-muted">
         Planned: live report status tracking across all 12 server-checked states.
       </p>
-      <ol className="mt-5 border-l-2 border-[#b4a6e0]">
+      <ol className="mt-5 border-l-2 border-border">
         {REPORT_STATUSES.map((state) => (
           <li key={state.label} className="relative py-2.5 pl-7">
             <span
@@ -399,8 +404,7 @@ export function SampleProgramsSection() {
             >
               <span
                 aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] font-display text-[19px] font-extrabold text-foreground"
-                style={{ backgroundColor: program.badgeBg }}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-white bg-white/95 font-display text-[19px] font-extrabold text-foreground shadow-sm"
               >
                 {program.letter}
               </span>

@@ -152,7 +152,7 @@ export function LoginForm() {
         {busy ? 'Signing in…' : 'Sign in'}
       </Button>
 
-      <div className="space-y-2 border-t border-accent/15 pt-4 text-center text-sm text-muted">
+      <div className="space-y-2 border-t border-border/75 pt-4 text-center text-sm text-muted">
         <p>
           New to Project Sentinel?{' '}
           <Link

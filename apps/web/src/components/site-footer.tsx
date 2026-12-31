@@ -20,7 +20,7 @@ const FOOTER_COLUMNS = [
     heading: 'Companies',
     links: [
       { href: '/signup/organization', label: 'Start a program' },
-      { href: PORTAL_ROUTES.organization, label: 'Team workspace' },
+      { href: `/login?next=${PORTAL_ROUTES.organization}`, label: 'Team workspace' },
     ],
   },
   {
@@ -73,7 +73,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <p className="mt-7 border-t border-accent/15 pt-4 text-[13px] text-muted">
+        <p className="mt-7 border-t border-border/75 pt-4 text-[13px] text-muted">
           © 2026 Project Sentinel · Demo with sample data · Not open for real vulnerability reports
         </p>
       </footer>

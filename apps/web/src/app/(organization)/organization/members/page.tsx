@@ -276,7 +276,7 @@ export default function OrganizationMembersPage() {
               />
             ) : (
               <DataTableWrapper caption="Organization team members" captionId={membersCaptionId}>
-                <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase text-muted">
+                <thead className="sticky top-0 z-10 bg-canvas text-xs uppercase text-muted">
                   <tr>
                     <th scope="col" className="border-b border-border px-4 py-2.5">
                       Email
@@ -299,7 +299,7 @@ export default function OrganizationMembersPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm">
                   {filteredMembers.map((member) => (
-                    <tr key={member.id} className="hover:bg-slate-50/70">
+                    <tr key={member.id} className="hover:bg-canvas/70">
                       <td data-label="Email" className="px-4 py-3 font-mono text-xs">
                         {member.email}
                       </td>

@@ -26,14 +26,14 @@ const VERIFICATION_METHODS = [
   {
     title: 'HTTPS file check',
     targets: 'DOMAIN, WEB_APP, API',
-    tint: 'tint-mint',
+    tint: 'tint-teal',
     detail:
       'Serve your token at /.well-known/sentinel-verification.txt over HTTPS. Probes block private/reserved IPs, pin the validated IP socket, time out at 5s, and cap reads at 4 KB.',
   },
   {
     title: 'Manual review',
     targets: 'MOBILE_APP, OTHER',
-    tint: 'tint-butter',
+    tint: 'tint-blue',
     detail:
       'Submit written proof (10–500 characters) for Platform Operations review with MFA and a recorded reason.',
   },

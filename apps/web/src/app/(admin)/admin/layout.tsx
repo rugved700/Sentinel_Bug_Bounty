@@ -81,7 +81,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       {!loading && user && user.isPlatformOperations ? (
-        <div className="rounded-[18px] border border-amber-300/80 bg-amber-50/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_12px_30px_rgba(31,45,75,0.06)] backdrop-blur-md">
+        <div className="rounded-[18px] border border-amber-300/80 bg-amber-50/95 p-4 shadow-card">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Label

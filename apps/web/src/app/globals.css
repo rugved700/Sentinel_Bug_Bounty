@@ -3,22 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --base: 233 237 242;
-  --background: 233 237 242;
+  --base: 244 247 252;
+  --background: 244 247 252;
   --surface: 255 255 255;
-  --foreground: 27 34 51;
-  --muted: 74 84 104;
-  --accent: 36 59 94;
-  --accent-hover: 19 36 68;
-  --accent-soft: 223 231 243;
-  --link: 39 64 107;
-  --link-hover: 19 36 68;
+  --foreground: 20 33 61;
+  --muted: 70 85 122;
+  --accent: 43 79 168;
+  --accent-hover: 33 62 134;
+  --accent-soft: 228 237 251;
+  --link: 43 79 168;
+  --link-hover: 33 62 134;
   --warn-text: 138 75 42;
-  --border: 203 213 225;
-  --blob-blue: 169 194 236;
-  --blob-mint: 174 220 200;
-  --blob-lilac: 201 187 232;
-  --blob-sand: 245 205 180;
+  --border: 208 220 240;
+  --ring-accent: #2a8fa0;
+  --brand-gradient: linear-gradient(135deg, #776cd9 0%, #5b87c4 52%, #2a8fa0 100%);
+  --shadow-glass: inset 0 1px 0 #fff, 0 20px 50px rgba(43, 79, 168, 0.1);
+  --shadow-card: inset 0 1px 0 #fff, 0 12px 32px rgba(43, 79, 168, 0.08);
+  --shadow-accent-hover: 0 14px 28px rgba(43, 79, 168, 0.28);
+  --shadow-drawer: 0 24px 60px rgba(20, 33, 61, 0.16);
+  --blob-blue: 163 191 238;
+  --blob-teal: 166 211 220;
+  --blob-lavender: 188 182 238;
+  --blob-sky: 180 213 240;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -30,18 +36,27 @@
 body {
   background-color: rgb(var(--base));
   color: rgb(var(--foreground));
+  font-size-adjust: from-font;
+  font-kerning: normal;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-manrope), var(--font-inter), sans-serif;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.028em;
   line-height: 1.12;
 }
 
+code,
+pre,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #243b5e;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
 }
 
@@ -52,71 +67,67 @@ textarea {
   font-size: max(1rem, 1em);
 }
 
-/* Frosted glass surfaces (UI_MASTER.md v2 §2.2) */
+/* Frosted glass surfaces (blue-and-white theme) */
 .glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 24px 60px rgba(31, 45, 75, 0.11);
-  backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.56));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
   border-radius: 24px;
 }
 
-@supports not (backdrop-filter: blur(1px)) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgba(255, 255, 255, 0.9);
+    background: #ffffff;
   }
 }
 
 .glass-solid {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 16px 40px rgba(31, 45, 75, 0.08);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
   border-radius: 18px;
 }
 
-@supports not (backdrop-filter: blur(1px)) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-solid {
-    background: rgba(255, 255, 255, 0.94);
+    background: #ffffff;
   }
 }
 
-/* Mobile low-end performance fallback (UI_MASTER.md v2 §11):
- * Placed BEFORE .tint-* so tinted glass cards retain their pastel overrides. */
+/* Mobile low-end performance fallback:
+ * Placed BEFORE .tint-* so tinted glass cards retain their overrides. */
 @media (max-width: 760px) {
   .glass,
   .glass-solid {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: none;
+    background: #ffffff;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
 /* Tints declared AFTER .glass so they override the glass background */
 .tint-peri {
-  background: rgba(199, 208, 245, 0.42);
+  background: rgba(198, 204, 247, 0.45);
 }
 
-.tint-mint {
-  background: rgba(196, 231, 216, 0.45);
+.tint-teal {
+  background: rgba(190, 226, 232, 0.48);
 }
 
-.tint-peach {
-  background: rgba(250, 217, 196, 0.45);
+.tint-blue {
+  background: rgba(196, 218, 248, 0.46);
 }
 
-.tint-rose {
-  background: rgba(244, 210, 222, 0.45);
+.tint-lavender {
+  background: rgba(214, 210, 246, 0.45);
 }
 
-.tint-butter {
-  background: rgba(247, 234, 187, 0.45);
+.tint-pale {
+  background: rgba(216, 232, 250, 0.55);
 }
 
 /* Shape vocabulary (UI_MASTER.md v2 §2.6) */
@@ -151,7 +162,7 @@ textarea {
   width: 68px;
   height: 68px;
   border-radius: 9999px;
-  border: 5px solid #7fc3a8;
+  border: 5px solid var(--ring-accent);
 }
 
 .shape-diamond {
@@ -160,13 +171,7 @@ textarea {
   transform: rotate(45deg);
 }
 
-/* Motion (UI_MASTER.md v2 §2.8) */
-@keyframes sentinel-blob-drift {
-  to {
-    transform: translate(40px, 60px) rotate(20deg);
-  }
-}
-
+/* Motion */
 @keyframes sentinel-float {
   to {
     transform: translateY(-10px);
@@ -193,15 +198,46 @@ textarea {
   }
 }
 
-.blob-drift {
-  opacity: 0.78;
-  filter: blur(36px);
-  animation: sentinel-blob-drift 18s ease-in-out infinite alternate;
+/* Static radial-gradient background shapes (no live blur filter, no heavy animation) */
+.blob-shape {
+  pointer-events: none;
+  border-radius: 9999px;
 }
 
-.blob-static {
-  opacity: 0.78;
-  filter: blur(36px);
+.blob-blue {
+  background: radial-gradient(
+    circle at center,
+    rgba(163, 191, 238, 0.52) 0%,
+    rgba(163, 191, 238, 0.22) 45%,
+    rgba(163, 191, 238, 0) 72%
+  );
+}
+
+.blob-teal {
+  background: radial-gradient(
+    circle at center,
+    rgba(166, 211, 220, 0.52) 0%,
+    rgba(166, 211, 220, 0.22) 45%,
+    rgba(166, 211, 220, 0) 72%
+  );
+}
+
+.blob-lavender {
+  background: radial-gradient(
+    circle at center,
+    rgba(188, 182, 238, 0.48) 0%,
+    rgba(188, 182, 238, 0.2) 45%,
+    rgba(188, 182, 238, 0) 72%
+  );
+}
+
+.blob-sky {
+  background: radial-gradient(
+    circle at center,
+    rgba(180, 213, 240, 0.54) 0%,
+    rgba(180, 213, 240, 0.22) 45%,
+    rgba(180, 213, 240, 0) 72%
+  );
 }
 
 .hero-rise {
@@ -258,7 +294,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(27, 34, 51, 0.42);
+  background: rgba(20, 33, 61, 0.42);
   backdrop-filter: blur(4px);
 }
 
@@ -289,9 +325,9 @@ dialog::backdrop {
 
   .sentinel-responsive-table tbody tr {
     display: block;
-    border: 1px solid rgba(203, 213, 225, 0.85);
+    border: 1px solid rgba(208, 220, 240, 0.9);
     border-radius: 14px;
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: #ffffff;
     padding: 0.25rem 0;
   }
 
@@ -300,7 +336,7 @@ dialog::backdrop {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
-    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    border-bottom: 1px solid rgba(208, 220, 240, 0.65);
     padding: 0.5rem 0.875rem;
     max-width: none;
     white-space: normal;

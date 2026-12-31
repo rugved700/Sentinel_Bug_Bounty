@@ -737,7 +737,7 @@ export default function OrganizationProgramsPage() {
                               'flex w-full flex-wrap items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-left transition-colors duration-150',
                               active
                                 ? 'border-accent bg-accent-soft/75 ring-1 ring-accent/30'
-                                : 'border-slate-200/80 bg-white/75 hover:bg-white',
+                                : 'border-border/75 bg-white hover:border-accent/40 hover:bg-canvas/70',
                             )}
                           >
                             <div className="min-w-0">
@@ -825,7 +825,7 @@ export default function OrganizationProgramsPage() {
                         <form
                           onSubmit={handleAddAsset}
                           aria-labelledby={addAssetHeadingId}
-                          className="grid gap-3 rounded-[14px] border border-slate-200/80 bg-white/75 p-4 md:grid-cols-12 md:items-end"
+                          className="grid gap-3 rounded-[14px] border border-border/75 bg-canvas/60 p-4 md:grid-cols-12 md:items-end"
                         >
                           <h3
                             id={addAssetHeadingId}
@@ -979,7 +979,7 @@ export default function OrganizationProgramsPage() {
                         caption="Program assets and verification status"
                         captionId={assetsCaptionId}
                       >
-                        <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase text-muted">
+                        <thead className="sticky top-0 z-10 bg-canvas text-xs uppercase text-muted">
                           <tr>
                             <th scope="col" className="border-b border-border px-4 py-2.5">
                               Asset
@@ -1002,7 +1002,7 @@ export default function OrganizationProgramsPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-100 text-xs">
                           {filteredAssets.map((asset) => (
-                            <tr key={asset.id} className="align-top hover:bg-slate-50/70">
+                            <tr key={asset.id} className="align-top hover:bg-canvas/70">
                               <td data-label="Asset" className="px-4 py-3">
                                 <div className="font-mono font-semibold text-foreground">
                                   {asset.identifier}
@@ -1022,7 +1022,7 @@ export default function OrganizationProgramsPage() {
                                 data-label="Challenge / Record"
                                 className="px-4 py-3"
                               >
-                                <div className="space-y-0.5 rounded-[11px] border border-slate-200/90 bg-white/90 p-2.5 font-mono text-[11px] text-foreground">
+                                <div className="space-y-0.5 rounded-[11px] border border-border bg-canvas/70 p-2.5 font-mono text-[11px] text-foreground">
                                   <div className="break-all">{asset.verificationToken}</div>
                                   {asset.dnsTxtHost ? (
                                     <div className="text-muted">TXT: {asset.dnsTxtHost}</div>
@@ -1085,7 +1085,7 @@ export default function OrganizationProgramsPage() {
                       <form
                         onSubmit={handleCreateVersion}
                         aria-labelledby={createVersionHeadingId}
-                        className="space-y-5 rounded-[14px] border border-slate-200/80 bg-white/75 p-4"
+                        className="space-y-5 rounded-[14px] border border-border/75 bg-canvas/60 p-4"
                       >
                         <div>
                           <h3
@@ -1230,7 +1230,7 @@ export default function OrganizationProgramsPage() {
                         caption="Immutable program scope and rules version history"
                         captionId={versionsCaptionId}
                       >
-                        <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase text-muted">
+                        <thead className="sticky top-0 z-10 bg-canvas text-xs uppercase text-muted">
                           <tr>
                             <th scope="col" className="border-b border-border px-4 py-2.5">
                               Version
@@ -1252,7 +1252,7 @@ export default function OrganizationProgramsPage() {
                             return (
                               <tr
                                 key={ver.id}
-                                className={cn(isActive ? 'tint-peri' : 'hover:bg-slate-50/70')}
+                                className={cn(isActive ? 'tint-peri' : 'hover:bg-canvas/70')}
                               >
                                 <td
                                   data-label="Version"
@@ -1298,7 +1298,7 @@ export default function OrganizationProgramsPage() {
                       </AlertBanner>
                     ) : null}
 
-                    <div className="space-y-3 rounded-[14px] border border-slate-200/80 bg-white/75 p-4">
+                    <div className="space-y-3 rounded-[14px] border border-border/75 bg-canvas/60 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="h-4 w-4 text-accent" aria-hidden="true" />

@@ -13,9 +13,9 @@ import { MobileMenu, type NavItem } from './mobile-menu';
 const SIGNED_OUT_NAV: NavItem[] = [
   { href: '/#programs', label: 'Programs' },
   { href: '/#how', label: 'How it works' },
-  { href: '/for-researchers', label: 'For Researchers' },
-  { href: '/for-organizations', label: 'For Organizations' },
-  { href: '/security', label: 'Security' },
+  { href: '/#inside', label: 'For Researchers' },
+  { href: '/#workspace', label: 'For Organizations' },
+  { href: '/#privacy', label: 'Security' },
   { href: '/#faq', label: 'FAQ' },
 ];
 
@@ -144,7 +144,7 @@ export function SiteHeader() {
                 aria-expanded={accountMenuOpen}
                 aria-controls="account-menu-panel"
                 onClick={() => setAccountMenuOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border border-white/85 bg-white/75 px-3 py-1.5 text-sm font-semibold text-foreground shadow-sm transition-colors duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border border-border/80 bg-white/95 px-3 py-1.5 text-sm font-semibold text-foreground shadow-sm transition-colors duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <UserRound className="h-4 w-4 text-muted" aria-hidden="true" />
                 <span className="max-w-[150px] truncate font-mono text-xs">{user.email}</span>
@@ -160,9 +160,9 @@ export function SiteHeader() {
               {accountMenuOpen ? (
                 <div
                   id="account-menu-panel"
-                  className="glass-solid absolute right-0 mt-2 w-72 rounded-[18px] p-3 shadow-xl"
+                  className="glass-solid absolute right-0 mt-2 w-72 rounded-[18px] p-3 shadow-drawer"
                 >
-                  <div className="space-y-2 border-b border-slate-200/80 pb-3">
+                  <div className="space-y-2 border-b border-border/70 pb-3">
                     <p className="truncate font-mono text-xs font-medium text-foreground">
                       {user.email}
                     </p>
@@ -186,7 +186,7 @@ export function SiteHeader() {
                     <Link
                       href="/account/security"
                       onClick={() => setAccountMenuOpen(false)}
-                      className="flex min-h-[44px] items-center gap-2 rounded-[11px] px-3 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-white/80"
+                      className="flex min-h-[44px] items-center gap-2 rounded-[11px] px-3 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-accent-soft/50"
                     >
                       <ShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
                       Account security
@@ -215,7 +215,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[14px] bg-accent px-[18px] text-sm font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] motion-reduce:transform-none"
+                className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-[14px] bg-accent px-[18px] text-sm font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover motion-reduce:transform-none"
               >
                 Get started
               </Link>
@@ -238,7 +238,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-site-menu"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-white/85 bg-white/75 px-2.5 text-xs font-semibold text-foreground shadow-sm transition-colors duration-150 hover:bg-white sm:px-3 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-[12px] border border-border/80 bg-white/95 px-2.5 text-xs font-semibold text-foreground shadow-sm transition-colors duration-150 hover:bg-white sm:px-3 sm:text-sm"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

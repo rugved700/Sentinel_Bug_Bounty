@@ -54,7 +54,7 @@ export function ForgotPasswordForm() {
         </AlertBanner>
         <Link
           href={`/reset-password?email=${encodeURIComponent(email.trim())}`}
-          className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] motion-reduce:transform-none"
+          className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover motion-reduce:transform-none"
         >
           Enter reset token
         </Link>
@@ -100,7 +100,7 @@ export function ForgotPasswordForm() {
         Send reset instructions
       </Button>
 
-      <p className="border-t border-accent/15 pt-4 text-center text-sm text-muted">
+      <p className="border-t border-border/75 pt-4 text-center text-sm text-muted">
         Remembered your password?{' '}
         <Link href="/login" className="font-semibold text-link hover:text-link-hover hover:underline">
           Sign in

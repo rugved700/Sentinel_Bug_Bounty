@@ -6,7 +6,7 @@ export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivEl
     <div
       aria-hidden="true"
       className={cn(
-        'animate-pulse rounded-[14px] bg-white/60 motion-reduce:animate-none',
+        'animate-pulse rounded-[14px] bg-accent-soft/70 motion-reduce:animate-none',
         className,
       )}
       {...props}
@@ -25,7 +25,7 @@ export function SkeletonCard({
     <div
       role="status"
       className={cn(
-        'space-y-3 rounded-[18px] border border-white/90 bg-white/75 p-5 shadow-sm backdrop-blur-md',
+        'space-y-3 rounded-[18px] border border-border/75 bg-white p-5 shadow-card',
         className,
       )}
     >

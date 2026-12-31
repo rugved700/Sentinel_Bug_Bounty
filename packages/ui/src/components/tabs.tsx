@@ -65,7 +65,7 @@ export function Tabs({
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={cn(
-        'inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[16px] border border-white/85 bg-white/50 p-[5px] shadow-[inset_0_1px_0_#fff,0_10px_28px_rgba(31,45,75,0.07)] backdrop-blur-md',
+        'inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[16px] border border-white/95 bg-white/75 p-[5px] shadow-card backdrop-blur-md',
         listClassName,
       )}
     >
@@ -87,7 +87,7 @@ export function Tabs({
               'inline-flex min-h-[44px] flex-none items-center gap-2 whitespace-nowrap rounded-[11px] px-5 text-[15px] font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
               selected
                 ? 'bg-white text-foreground shadow-sm'
-                : 'text-muted hover:bg-white/40 hover:text-foreground',
+                : 'text-muted hover:bg-white/60 hover:text-foreground',
             )}
           >
             {item.icon ? (

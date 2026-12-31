@@ -71,6 +71,9 @@ test.describe('Project Sentinel UI smoke and security flows', () => {
       ),
     ).toBeVisible();
     await expect(
+      page.locator('footer').getByRole('link', { name: 'Team workspace' }),
+    ).toHaveAttribute('href', '/login?next=/organization');
+    await expect(
       page.getByRole('heading', { level: 1, name: 'Hear about the flaw before it hurts.' }),
     ).toBeVisible();
     await expect(page.getByText('Report SEN-042 · Sample')).toBeVisible();
@@ -153,23 +156,36 @@ test.describe('Project Sentinel UI smoke and security flows', () => {
       startSection.getByRole('link', { name: /Separate public handle & private vault/i }),
     ).toHaveAttribute('href', '/signup/researcher');
 
-    // Smooth in-page anchor navigation from header with sticky header clearance
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('header').getByRole('link', { name: 'Programs' }).click();
-    await expect(page).toHaveURL(/\/#programs$/);
-    await expect
-      .poll(async () => page.evaluate(() => window.scrollY), { timeout: 5_000 })
-      .toBeGreaterThan(200);
-    await expect
-      .poll(
-        async () =>
-          page.evaluate(() => {
-            const heading = document.getElementById('sample-programs-heading');
-            return heading ? heading.getBoundingClientRect().top : -1;
-          }),
-        { timeout: 5_000 },
-      )
-      .toBeGreaterThanOrEqual(80);
+    // Smooth in-page anchor navigation for all 6 signed-out header links with sticky header clearance
+    const headerAnchorChecks = [
+      { label: 'Programs', hash: '#programs', headingId: 'sample-programs-heading' },
+      { label: 'How it works', hash: '#how', headingId: 'four-moments-heading' },
+      { label: 'For Researchers', hash: '#inside', headingId: 'inside-heading' },
+      { label: 'For Organizations', hash: '#workspace', headingId: 'workspace-heading' },
+      { label: 'Security', hash: '#privacy', headingId: 'privacy-heading' },
+      { label: 'FAQ', hash: '#faq', headingId: 'faq-heading' },
+    ] as const;
+
+    for (const check of headerAnchorChecks) {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+      await page.locator('header').getByRole('link', { name: check.label, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`\\/${check.hash}$`));
+      await expect
+        .poll(async () => page.evaluate(() => window.scrollY), { timeout: 5_000 })
+        .toBeGreaterThan(200);
+      await expect
+        .poll(
+          async () =>
+            page.evaluate((id) => {
+              const heading = document.getElementById(id);
+              if (!heading) return false;
+              const top = heading.getBoundingClientRect().top;
+              return top >= 72 && top < window.innerHeight;
+            }, check.headingId),
+          { timeout: 5_000 },
+        )
+        .toBe(true);
+    }
 
     // /auth redirects to /login
     await page.goto('/auth');

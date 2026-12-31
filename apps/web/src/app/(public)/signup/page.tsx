@@ -20,7 +20,7 @@ export default function SignupChooserPage() {
             href="/signup/organization"
             className="glass tint-peri shape-arch lift-hover group flex flex-col items-center px-5 pb-7 pt-12 text-center text-foreground transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-accent shadow-sm">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border/60 bg-white text-accent shadow-sm">
               <Building2 className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="mt-4 font-display text-xl font-extrabold text-foreground">Company</h2>
@@ -34,9 +34,9 @@ export default function SignupChooserPage() {
 
           <Link
             href="/signup/researcher"
-            className="glass tint-mint shape-arch lift-hover group flex flex-col items-center px-5 pb-7 pt-12 text-center text-foreground transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="glass tint-teal shape-arch lift-hover group flex flex-col items-center px-5 pb-7 pt-12 text-center text-foreground transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/80 text-accent shadow-sm">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-border/60 bg-white text-accent shadow-sm">
               <UserRound className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="mt-4 font-display text-xl font-extrabold text-foreground">
@@ -51,13 +51,13 @@ export default function SignupChooserPage() {
           </Link>
         </div>
 
-        <p className="rounded-[14px] border border-white/85 bg-white/75 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+        <p className="rounded-[14px] border border-border/75 bg-canvas/70 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
           Your choice only sets the next page after sign in (
           <span className="font-mono text-foreground">/organization</span> or{' '}
           <span className="font-mono text-foreground">/researcher</span>). It grants no server role.
         </p>
 
-        <p className="border-t border-accent/15 pt-4 text-center text-sm text-muted">
+        <p className="border-t border-border/75 pt-4 text-center text-sm text-muted">
           Already have an account?{' '}
           <Link href="/login" className="font-semibold text-link hover:text-link-hover hover:underline">
             Sign in

@@ -2,10 +2,38 @@ import Link from 'next/link';
 import { ScopeCheckCard } from './scope-check-card';
 
 const REWARD_LEVELS = [
-  { name: 'Critical', example: 'Account takeover', range: '$1,500 – 3,000', tint: 'tint-rose', indent: 'sm:ml-0' },
-  { name: 'High', example: 'Reading others’ data', range: '$700 – 1,500', tint: 'tint-peach', indent: 'sm:ml-[10px]' },
-  { name: 'Medium', example: 'Missing login limits', range: '$250 – 700', tint: 'tint-butter', indent: 'sm:ml-[20px]' },
-  { name: 'Low', example: 'Minor information leak', range: '$100 – 250', tint: 'tint-mint', indent: 'sm:ml-[30px]' },
+  {
+    name: 'Critical',
+    example: 'Account takeover',
+    range: '$1,500 – 3,000',
+    borderAccent: 'border-l-4 border-l-rose-600',
+    pill: 'border-rose-300 bg-rose-50 text-rose-900',
+    indent: 'sm:ml-0',
+  },
+  {
+    name: 'High',
+    example: 'Reading others’ data',
+    range: '$700 – 1,500',
+    borderAccent: 'border-l-4 border-l-orange-500',
+    pill: 'border-orange-300 bg-orange-50 text-orange-950',
+    indent: 'sm:ml-[10px]',
+  },
+  {
+    name: 'Medium',
+    example: 'Missing login limits',
+    range: '$250 – 700',
+    borderAccent: 'border-l-4 border-l-amber-500',
+    pill: 'border-amber-300 bg-amber-50 text-amber-950',
+    indent: 'sm:ml-[20px]',
+  },
+  {
+    name: 'Low',
+    example: 'Minor information leak',
+    range: '$100 – 250',
+    borderAccent: 'border-l-4 border-l-emerald-600',
+    pill: 'border-emerald-300 bg-emerald-50 text-emerald-950',
+    indent: 'sm:ml-[30px]',
+  },
 ] as const;
 
 const RESPONSE_TARGETS = [
@@ -23,17 +51,17 @@ const TEAM_ROLES = [
   {
     title: 'Program manager',
     description: 'Runs scope, rules and reports.',
-    tint: 'tint-mint',
+    tint: 'tint-teal',
   },
   {
     title: 'Triage analyst',
     description: 'Checks reports and talks to researchers. Planned.',
-    tint: 'tint-butter',
+    tint: 'tint-blue',
   },
   {
     title: 'Reward approver',
     description: 'Approves rewards and tracks payment. MFA required. Planned.',
-    tint: 'tint-rose',
+    tint: 'tint-lavender',
   },
 ] as const;
 
@@ -69,11 +97,15 @@ export function RewardsLadderCard() {
         {REWARD_LEVELS.map((level) => (
           <div
             key={level.name}
-            className={`lift-hover ${level.tint} ${level.indent} flex items-center justify-between gap-3 rounded-[14px] px-4 py-4`}
+            className={`lift-hover ${level.borderAccent} ${level.indent} flex items-center justify-between gap-3 rounded-[14px] border border-border/75 bg-white px-4 py-4 shadow-sm`}
           >
             <span className="min-w-0">
-              <strong className="block text-[15px] text-foreground">{level.name}</strong>
-              <span className="text-[13px] text-muted">{level.example}</span>
+              <span
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${level.pill}`}
+              >
+                {level.name}
+              </span>
+              <span className="mt-1 block text-[13px] text-muted">{level.example}</span>
             </span>
             <strong className="shrink-0 whitespace-nowrap font-display text-[17px] font-extrabold text-foreground">
               {level.range}
@@ -87,7 +119,7 @@ export function RewardsLadderCard() {
 
 export function ResponseTargetsCard() {
   return (
-    <div className="glass tint-mint p-6 sm:p-7">
+    <div className="glass tint-teal p-6 sm:p-7">
       <h3 className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-foreground">
         Response targets
       </h3>
@@ -110,7 +142,7 @@ export function ResponseTargetsCard() {
 
 export function TestingRulesCard() {
   return (
-    <div className="glass tint-butter shape-cut p-6 sm:p-7">
+    <div className="glass tint-blue shape-cut p-6 sm:p-7">
       <h3 className="pr-12 font-display text-[22px] font-extrabold tracking-[-0.02em] text-foreground">
         Testing rules
       </h3>
@@ -162,13 +194,15 @@ export function ResearcherNeedsSection() {
 export function PrivateStaysPrivateSection() {
   return (
     <section
+      id="privacy"
       aria-labelledby="privacy-heading"
-      className="scroll-reveal grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))]"
+      className="scroll-reveal scroll-mt-24 grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))]"
     >
       <div className="space-y-4">
         <h2
           id="privacy-heading"
-          className="font-display text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.03em] text-foreground"
+          tabIndex={-1}
+          className="font-display text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.03em] text-foreground focus:outline-none"
         >
           Private stays private
         </h2>
@@ -185,14 +219,14 @@ export function PrivateStaysPrivateSection() {
         <div className="glass px-7 py-4 text-center">
           <strong className="text-[15px] text-foreground">Researcher</strong>
         </div>
-        <span aria-hidden="true" className="h-[34px] w-[2px] bg-[#7f93b3]" />
-        <div className="glass tint-rose border-2 border-white px-9 py-7 text-center">
+        <span aria-hidden="true" className="h-[34px] w-[2px] bg-accent/35" />
+        <div className="glass tint-lavender border-2 border-white px-9 py-7 text-center">
           <h3 className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-foreground">
             Private report
           </h3>
           <p className="mt-1.5 text-sm text-muted">Planned: files are scanned before download.</p>
         </div>
-        <span aria-hidden="true" className="h-[34px] w-[2px] bg-[#7f93b3]" />
+        <span aria-hidden="true" className="h-[34px] w-[2px] bg-accent/35" />
         <div className="glass px-7 py-4 text-center">
           <strong className="text-[15px] text-foreground">That program’s team</strong>
         </div>
@@ -204,12 +238,14 @@ export function PrivateStaysPrivateSection() {
 export function TeamRolesSection() {
   return (
     <section
+      id="team-roles"
       aria-labelledby="team-roles-heading"
-      className="scroll-reveal space-y-9 text-center"
+      className="scroll-reveal scroll-mt-24 space-y-9 text-center"
     >
       <h2
         id="team-roles-heading"
-        className="font-display text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.03em] text-foreground"
+        tabIndex={-1}
+        className="font-display text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.03em] text-foreground focus:outline-none"
       >
         Who does what in a company team
       </h2>
@@ -244,7 +280,7 @@ export function LandingFaqSection() {
       >
         Questions
       </h2>
-      <div className="glass divide-y divide-accent/10 px-6 py-1">
+      <div className="glass divide-y divide-border/75 px-6 py-1">
         {FAQ_ITEMS.map((item) => (
           <details key={item.question} className="group">
             <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
@@ -295,104 +331,108 @@ export function FinalActionSection({
       aria-labelledby="start-heading"
       className="scroll-reveal scroll-mt-24"
     >
-      <div className="glass tint-peach p-6 sm:p-9 lg:p-11">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-4 text-left lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/75 px-3.5 py-1 font-mono text-xs font-semibold text-link">
-              {eyebrow}
-            </span>
-            <h2
-              id="start-heading"
-              tabIndex={-1}
-              className="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground focus:outline-none"
-            >
-              {title}
-            </h2>
-            <p className="max-w-[54ch] text-base leading-[1.65] text-muted">{description}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-              <Link
-                href={ctaHref}
-                className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] max-[760px]:w-full motion-reduce:transform-none"
+      <div className="rounded-[26px] bg-brand-gradient p-[3px] shadow-glass sm:p-[5px]">
+        <div className="rounded-[21px] bg-white p-6 sm:p-9 lg:p-11">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-4 text-left lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-canvas px-3.5 py-1 font-mono text-xs font-semibold text-link">
+                {eyebrow}
+              </span>
+              <h2
+                id="start-heading"
+                tabIndex={-1}
+                className="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground focus:outline-none"
               >
-                {ctaLabel}
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-link transition-colors duration-150 hover:text-link-hover hover:underline"
-              >
-                Already verified? Sign in →
-              </Link>
+                {title}
+              </h2>
+              <p className="max-w-[54ch] text-base leading-[1.65] text-muted">{description}</p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+                <Link
+                  href={ctaHref}
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover max-[760px]:w-full motion-reduce:transform-none"
+                >
+                  {ctaLabel}
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-link transition-colors duration-150 hover:text-link-hover hover:underline"
+                >
+                  Already verified? Sign in →
+                </Link>
+              </div>
+              <p className="border-t border-border/75 pt-3.5 font-mono text-xs text-muted">
+                No automated scanner · No exploit marketplace · No fund custody
+              </p>
             </div>
-            <p className="border-t border-accent/15 pt-3.5 font-mono text-xs text-muted">
-              No automated scanner · No exploit marketplace · No fund custody
-            </p>
-          </div>
 
-          <div className="lg:col-span-5">
-            {steps && steps.length > 0 ? (
-              <div className="rounded-[18px] border border-white/90 bg-white/75 p-5 shadow-sm">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wide text-link">
-                  {stepsTitle}
-                </p>
-                <ol className="mt-3.5 space-y-3.5">
-                  {steps.map((step) => (
-                    <li key={step.code} className="flex items-start gap-3">
-                      <span className="tint-peri mt-0.5 inline-flex h-6 min-w-[28px] shrink-0 items-center justify-center rounded-[8px] px-1.5 font-mono text-[11px] font-semibold text-foreground">
-                        {step.code}
+            <div className="lg:col-span-5">
+              {steps && steps.length > 0 ? (
+                <div className="rounded-[18px] border border-border/75 bg-canvas/70 p-5">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wide text-link">
+                    {stepsTitle}
+                  </p>
+                  <ol className="mt-3.5 space-y-3.5">
+                    {steps.map((step) => (
+                      <li key={step.code} className="flex items-start gap-3">
+                        <span className="mt-0.5 inline-flex shrink-0 rounded-[8px] bg-brand-gradient p-[1.5px]">
+                          <span className="inline-flex h-6 min-w-[26px] items-center justify-center rounded-[6.5px] bg-white px-1.5 font-mono text-[11px] font-semibold text-foreground">
+                            {step.code}
+                          </span>
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-foreground">{step.title}</p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted">{step.detail}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <Link
+                    href="/signup/organization"
+                    className="lift-hover group block rounded-[18px] border border-border/80 bg-canvas/55 p-4 shadow-sm transition-colors duration-150 hover:border-accent/40 hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="tint-peri rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-foreground">
+                        01 · COMPANY WORKSPACE
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-foreground">{step.title}</p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-muted">{step.detail}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <Link
-                  href="/signup/organization"
-                  className="lift-hover group block rounded-[18px] border border-white/90 bg-white/75 p-4 shadow-sm transition-colors duration-150 hover:bg-white/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="tint-peri rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-foreground">
-                      01 · COMPANY WORKSPACE
-                    </span>
-                    <span className="text-xs font-semibold text-link transition-transform duration-150 group-hover:translate-x-0.5">
-                      Set up →
-                    </span>
-                  </div>
-                  <p className="mt-2 font-display text-[17px] font-extrabold tracking-[-0.02em] text-foreground">
-                    Verify assets &amp; lock v1 rules
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                    Enroll TOTP MFA, prove DNS/HTTPS ownership, assign team RBAC, and inspect
-                    append-only audit logs.
-                  </p>
-                </Link>
+                      <span className="text-xs font-semibold text-link transition-transform duration-150 group-hover:translate-x-0.5">
+                        Set up →
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-[17px] font-extrabold tracking-[-0.02em] text-foreground">
+                      Verify assets &amp; lock v1 rules
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                      Enroll TOTP MFA, prove DNS/HTTPS ownership, assign team RBAC, and inspect
+                      append-only audit logs.
+                    </p>
+                  </Link>
 
-                <Link
-                  href="/signup/researcher"
-                  className="lift-hover group block rounded-[18px] border border-white/90 bg-white/75 p-4 shadow-sm transition-colors duration-150 hover:bg-white/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="tint-mint rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-foreground">
-                      02 · SECURITY RESEARCHER
-                    </span>
-                    <span className="text-xs font-semibold text-link transition-transform duration-150 group-hover:translate-x-0.5">
-                      Join →
-                    </span>
-                  </div>
-                  <p className="mt-2 font-display text-[17px] font-extrabold tracking-[-0.02em] text-foreground">
-                    Separate public handle &amp; private vault
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                    Publish an allowlisted @handle card while keeping legal name, country, and
-                    payout contact private.
-                  </p>
-                </Link>
-              </div>
-            )}
+                  <Link
+                    href="/signup/researcher"
+                    className="lift-hover group block rounded-[18px] border border-border/80 bg-canvas/55 p-4 shadow-sm transition-colors duration-150 hover:border-accent/40 hover:bg-canvas focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="tint-teal rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-foreground">
+                        02 · SECURITY RESEARCHER
+                      </span>
+                      <span className="text-xs font-semibold text-link transition-transform duration-150 group-hover:translate-x-0.5">
+                        Join →
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-[17px] font-extrabold tracking-[-0.02em] text-foreground">
+                      Separate public handle &amp; private vault
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                      Publish an allowlisted @handle card while keeping legal name, country, and
+                      payout contact private.
+                    </p>
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -84,7 +84,7 @@ export function WorkspacePreviewSection() {
             <h3 className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-foreground">
               {view.title}
             </h3>
-            <ul className="mt-3 divide-y divide-accent/15">
+            <ul className="mt-3 divide-y divide-border/75">
               {view.rows.map((row) => (
                 <li
                   key={row.label}
@@ -97,7 +97,7 @@ export function WorkspacePreviewSection() {
             </ul>
           </div>
 
-          <div className="min-w-0 flex-[1_1_280px] bg-white/45 p-6 sm:p-7">
+          <div className="min-w-0 flex-[1_1_280px] bg-canvas/70 p-6 sm:p-7">
             <h3 className="font-display text-[19px] font-extrabold tracking-[-0.02em] text-foreground">
               {view.sideTitle}
             </h3>

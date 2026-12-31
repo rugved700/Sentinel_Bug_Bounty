@@ -11,70 +11,70 @@ interface BlobSpec {
 
 const PUBLIC_BLOBS: BlobSpec[] = [
   {
-    className: 'blob-drift bg-blob-mint',
-    style: { width: 520, height: 440, borderRadius: '42% 58% 60% 40%', right: -90, top: '-1%' },
+    className: 'blob-shape blob-teal',
+    style: { width: 680, height: 600, right: -140, top: '-2%' },
   },
   {
-    className: 'blob-drift bg-blob-blue',
-    style: { width: 320, height: 320, borderRadius: '50%', right: '28%', top: '7%' },
+    className: 'blob-shape blob-blue',
+    style: { width: 460, height: 460, right: '24%', top: '6%' },
   },
   {
-    className: 'blob-drift bg-blob-lilac',
-    style: { width: 380, height: 460, borderRadius: '60% 40%', left: -160, top: '12%' },
+    className: 'blob-shape blob-lavender',
+    style: { width: 540, height: 600, left: -210, top: '11%' },
   },
   {
-    className: 'blob-drift bg-blob-sand',
-    style: { width: 360, height: 360, borderRadius: '45% 55%', right: -80, top: '20%' },
+    className: 'blob-shape blob-sky',
+    style: { width: 500, height: 500, right: -130, top: '19%' },
   },
   {
-    className: 'blob-drift bg-blob-blue',
-    style: { width: 420, height: 320, borderRadius: '55% 45%', left: '10%', top: '34%' },
+    className: 'blob-shape blob-blue',
+    style: { width: 560, height: 460, left: '6%', top: '33%' },
   },
   {
-    className: 'blob-drift bg-blob-mint',
-    style: { width: 340, height: 340, borderRadius: '50%', right: '6%', top: '44%' },
+    className: 'blob-shape blob-teal',
+    style: { width: 480, height: 480, right: '2%', top: '43%' },
   },
   {
-    className: 'blob-drift bg-blob-lilac',
-    style: { width: 400, height: 380, borderRadius: '40% 60%', left: -90, top: '56%' },
+    className: 'blob-shape blob-lavender',
+    style: { width: 540, height: 520, left: -140, top: '55%' },
   },
   {
-    className: 'blob-drift bg-blob-sand',
-    style: { width: 380, height: 320, borderRadius: '50%', right: '4%', top: '68%' },
+    className: 'blob-shape blob-sky',
+    style: { width: 520, height: 440, right: '1%', top: '67%' },
   },
   {
-    className: 'blob-drift bg-blob-blue',
-    style: { width: 340, height: 340, borderRadius: '60% 40%', left: '18%', top: '80%' },
+    className: 'blob-shape blob-blue',
+    style: { width: 480, height: 480, left: '14%', top: '79%' },
   },
   {
-    className: 'blob-drift bg-blob-lilac',
-    style: { width: 440, height: 340, borderRadius: '50%', right: -60, top: '91%' },
+    className: 'blob-shape blob-lavender',
+    style: { width: 580, height: 460, right: -110, top: '90%' },
   },
 ];
 
 const AUTH_BLOBS: BlobSpec[] = [
   {
-    className: 'blob-drift bg-blob-mint',
-    style: { width: 460, height: 380, borderRadius: '42% 58% 60% 40%', right: -100, top: -80 },
+    className: 'blob-shape blob-teal',
+    style: { width: 620, height: 540, right: -160, top: -120 },
   },
   {
-    className: 'blob-drift bg-blob-lilac',
-    style: { width: 380, height: 400, borderRadius: '60% 40%', left: -120, top: 180 },
+    className: 'blob-shape blob-lavender',
+    style: { width: 520, height: 540, left: -180, top: 140 },
   },
   {
-    className: 'blob-drift bg-blob-sand',
-    style: { width: 320, height: 300, borderRadius: '50%', right: '14%', bottom: -100 },
+    className: 'blob-shape blob-sky',
+    style: { width: 460, height: 440, right: '10%', bottom: -140 },
   },
 ];
 
 const PORTAL_BLOBS: BlobSpec[] = [
   {
-    className: 'blob-static bg-blob-blue',
-    style: { width: 420, height: 360, borderRadius: '45% 55%', right: -120, top: -90 },
+    className: 'blob-shape blob-blue',
+    style: { width: 560, height: 480, right: -170, top: -130 },
   },
   {
-    className: 'blob-static bg-blob-mint',
-    style: { width: 360, height: 320, borderRadius: '55% 45%', left: -110, bottom: -100 },
+    className: 'blob-shape blob-teal',
+    style: { width: 480, height: 440, left: -160, bottom: -140 },
   },
 ];
 

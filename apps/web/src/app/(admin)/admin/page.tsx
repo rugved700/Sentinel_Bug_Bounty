@@ -141,7 +141,7 @@ export default function AdminOrganizationsPage() {
               caption="Organizations awaiting verification review"
               captionId={captionId}
             >
-              <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase text-muted">
+              <thead className="sticky top-0 z-10 bg-canvas text-xs uppercase text-muted">
                 <tr>
                   <th scope="col" className="border-b border-border px-4 py-2.5">
                     Organization
@@ -162,7 +162,7 @@ export default function AdminOrganizationsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredOrgs.map((org) => (
-                  <tr key={org.id} className="align-top hover:bg-slate-50/70">
+                  <tr key={org.id} className="align-top hover:bg-canvas/70">
                     <td data-label="Organization" className="px-4 py-3">
                       <div className="font-semibold text-foreground">{org.name}</div>
                       <div className="font-mono text-xs text-muted">{org.slug}</div>

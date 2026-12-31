@@ -1,28 +1,30 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Manrope } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { AuthProvider } from '../components/auth-provider';
 import { SiteFooter } from '../components/site-footer';
 import { SiteHeader } from '../components/site-header';
 import './globals.css';
 
-const manrope = Manrope({
+const bricolageDisplay = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['600', '800'],
-  variable: '--font-manrope',
+  variable: '--font-display',
   display: 'swap',
+  adjustFontFallback: true,
 });
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+  adjustFontFallback: true,
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-inter',
+  variable: '--font-mono',
   display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageDisplay.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="relative flex min-h-screen flex-col overflow-x-clip bg-canvas font-sans text-foreground antialiased">
         <a

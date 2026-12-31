@@ -153,7 +153,7 @@ export default function ResearcherPublicPreviewPage() {
             title="Raw Public JSON Response"
             description="Only explicitly allowlisted public fields are returned."
           >
-            <pre className="overflow-x-auto rounded-[14px] border border-slate-300/80 bg-white/90 p-4 font-mono text-xs text-foreground">
+            <pre className="overflow-x-auto rounded-[14px] border border-border bg-canvas/60 p-4 font-mono text-xs text-foreground">
               {JSON.stringify(publicPreview, null, 2)}
             </pre>
           </SectionCard>

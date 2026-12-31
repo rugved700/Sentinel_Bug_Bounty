@@ -9,12 +9,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-accent text-white shadow-sm hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)]',
+          'bg-accent text-white shadow-sm hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover',
         secondary:
-          'border border-white/85 bg-white/70 text-foreground shadow-sm backdrop-blur-md hover:bg-white/90',
+          'border border-white/95 bg-white/90 text-foreground shadow-sm hover:bg-white',
         outline:
-          'border border-slate-300/80 bg-white/80 text-foreground shadow-sm backdrop-blur-sm hover:border-slate-400 hover:bg-white',
-        ghost: 'text-muted hover:bg-white/60 hover:text-foreground',
+          'border border-border bg-white text-foreground shadow-sm hover:border-accent/45 hover:bg-accent-soft/30',
+        ghost: 'text-muted hover:bg-accent-soft/45 hover:text-foreground',
         danger:
           'border border-rose-700 bg-rose-700 text-white shadow-sm hover:-translate-y-0.5 hover:bg-rose-800',
         dangerOutline: 'border border-rose-300 bg-rose-50/90 text-rose-950 hover:bg-rose-100',

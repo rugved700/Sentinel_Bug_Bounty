@@ -28,7 +28,7 @@ export function InfoPageHero({
         <div className="pt-2">
           <Link
             href={ctaHref}
-            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] max-[760px]:w-full motion-reduce:transform-none"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover max-[760px]:w-full motion-reduce:transform-none"
           >
             {ctaLabel}
           </Link>

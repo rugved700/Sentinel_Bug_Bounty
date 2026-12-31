@@ -11,7 +11,7 @@ export function Card({ className, variant = 'solid', ...props }: CardProps) {
       className={cn(
         variant === 'glass'
           ? 'glass rounded-[24px]'
-          : 'rounded-[18px] border border-white/90 bg-white/80 shadow-[inset_0_1px_0_#fff,0_16px_40px_rgba(31,45,75,0.08)] backdrop-blur-md',
+          : 'rounded-[18px] border border-border/75 bg-white shadow-card',
         className,
       )}
       {...props}
@@ -44,7 +44,7 @@ export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDiv
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center justify-end gap-2 border-t border-slate-200/80 px-5 py-3',
+        'flex flex-wrap items-center justify-end gap-2 border-t border-border/70 px-5 py-3',
         className,
       )}
       {...props}
@@ -64,7 +64,7 @@ export function SectionCard({ title, description, actions, className, children }
   return (
     <section
       className={cn(
-        'rounded-[18px] border border-white/90 bg-white/80 p-5 shadow-[inset_0_1px_0_#fff,0_16px_40px_rgba(31,45,75,0.08)] backdrop-blur-md',
+        'rounded-[18px] border border-border/75 bg-white p-5 shadow-card',
         className,
       )}
     >

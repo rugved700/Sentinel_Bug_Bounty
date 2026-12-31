@@ -57,7 +57,7 @@ export function ScopeCheckCard() {
               aria-pressed={selected}
               onClick={() => setSelectedIndex(index)}
               className={`min-h-[48px] w-full rounded-[11px] px-4 py-2 text-left font-mono text-sm font-medium text-foreground transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                selected ? 'bg-white shadow-sm' : 'bg-white/45 hover:bg-white/75'
+                selected ? 'bg-white shadow-sm' : 'bg-white/65 hover:bg-white'
               }`}
             >
               {asset.host}
@@ -68,13 +68,16 @@ export function ScopeCheckCard() {
 
       <div
         aria-live="polite"
-        className="mt-4 rounded-[16px] p-4"
-        style={{ backgroundColor: current.inScope ? '#d4eee0' : '#f8dcd2' }}
+        className={`mt-4 rounded-[16px] border p-4 ${
+          current.inScope
+            ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+            : 'border-rose-300 bg-rose-50 text-rose-950'
+        }`}
       >
-        <p className="font-display text-[20px] font-extrabold text-foreground">
+        <p className="font-display text-[20px] font-extrabold text-current">
           <span aria-hidden="true">{current.inScope ? '✓' : '✕'}</span> {current.label}
         </p>
-        <p className="mt-1 text-sm text-foreground">{current.detail}</p>
+        <p className="mt-1 text-sm text-current">{current.detail}</p>
       </div>
     </div>
   );

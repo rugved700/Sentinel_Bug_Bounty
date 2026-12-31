@@ -22,7 +22,7 @@ export function DataTableWrapper({
       role="region"
       aria-labelledby={captionId}
       className={cn(
-        'max-h-[560px] w-full overflow-auto rounded-[18px] border border-white/90 bg-white/85 shadow-[inset_0_1px_0_#fff,0_12px_32px_rgba(31,45,75,0.06)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'max-h-[560px] w-full overflow-auto rounded-[18px] border border-border/75 bg-white shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         className,
       )}
     >

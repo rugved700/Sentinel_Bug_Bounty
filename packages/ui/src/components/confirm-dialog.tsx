@@ -68,7 +68,7 @@ export function ConfirmDialog({
           event.preventDefault();
         }
       }}
-      className="w-[min(92vw,460px)] rounded-[24px] border border-white/90 bg-white/95 p-0 text-foreground shadow-[inset_0_1px_0_#fff,0_24px_60px_rgba(31,45,75,0.22)] backdrop-blur-xl"
+      className="w-[min(92vw,460px)] rounded-[24px] border border-border/75 bg-white p-0 text-foreground shadow-drawer"
     >
       <div className="space-y-4 p-6">
         <div className="flex items-start gap-3">

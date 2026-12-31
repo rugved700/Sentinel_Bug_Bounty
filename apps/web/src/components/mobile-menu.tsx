@@ -58,7 +58,7 @@ export function MobileMenu({
       id="mobile-site-menu"
       role="region"
       aria-label="Mobile navigation"
-      className="glass-solid mx-auto mt-2 max-w-[1080px] rounded-[18px] px-4 pb-5 pt-3 shadow-xl lg:hidden"
+      className="glass-solid mx-auto mt-2 max-w-[1080px] rounded-[18px] px-4 pb-5 pt-3 shadow-drawer lg:hidden"
     >
       <nav aria-label="Mobile primary" className="flex flex-col gap-1">
         {items.map((item) => {
@@ -78,7 +78,7 @@ export function MobileMenu({
                 'flex min-h-[44px] items-center rounded-[12px] px-3 py-2 text-sm font-semibold transition-colors duration-150',
                 active
                   ? 'border-l-[3px] border-accent bg-accent-soft text-foreground'
-                  : 'text-link hover:bg-white/75 hover:text-link-hover',
+                  : 'text-link hover:bg-accent-soft/45 hover:text-link-hover',
               )}
             >
               {item.label}
@@ -87,12 +87,12 @@ export function MobileMenu({
         })}
       </nav>
 
-      <div className="mt-4 space-y-3 border-t border-slate-200/80 pt-4">
+      <div className="mt-4 space-y-3 border-t border-border/70 pt-4">
         {loading ? (
           <p className="text-xs text-muted">Checking session…</p>
         ) : user ? (
           <>
-            <div className="space-y-1.5 rounded-[14px] border border-white/90 bg-white/75 p-3">
+            <div className="space-y-1.5 rounded-[14px] border border-border/75 bg-canvas/70 p-3">
               <p className="truncate font-mono text-xs font-medium text-foreground">{user.email}</p>
               <StatusBadge
                 label={
@@ -108,7 +108,7 @@ export function MobileMenu({
             <Link
               href="/account/security"
               onClick={() => onClose(false)}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded-[12px] border border-slate-300/80 bg-white/85 px-3 text-sm font-semibold text-foreground hover:bg-white"
+              className="flex min-h-[44px] w-full items-center gap-2 rounded-[12px] border border-border bg-white px-3 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-accent-soft/35"
             >
               <ShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
               Account security
@@ -128,7 +128,7 @@ export function MobileMenu({
             <Link
               href="/login"
               onClick={() => onClose(false)}
-              className="flex min-h-[44px] items-center justify-center rounded-[12px] border border-slate-300/80 bg-white/85 px-4 text-sm font-semibold text-link hover:bg-white hover:text-link-hover"
+              className="flex min-h-[44px] items-center justify-center rounded-[12px] border border-border bg-white px-4 text-sm font-semibold text-link transition-colors duration-150 hover:bg-accent-soft/35 hover:text-link-hover"
             >
               Sign in
             </Link>

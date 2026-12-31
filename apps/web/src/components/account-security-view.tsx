@@ -123,7 +123,7 @@ export function AccountSecurityView() {
           >
             <Link
               href="/login?next=/account/security"
-              className="inline-flex min-h-[52px] items-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_28px_rgba(36,59,94,0.28)] motion-reduce:transform-none"
+              className="inline-flex min-h-[52px] items-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white shadow-sm transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-accent-hover motion-reduce:transform-none"
             >
               Go to sign in
             </Link>
@@ -162,7 +162,7 @@ export function AccountSecurityView() {
                   </div>
                 </dl>
 
-                <div className="mt-5 border-t border-slate-200/80 pt-4">
+                <div className="mt-5 border-t border-border/70 pt-4">
                   <Button variant="outline" loading={busyKey === 'logout'} onClick={handleLogout}>
                     <LogOut className="h-4 w-4" aria-hidden="true" />
                     Sign out
@@ -176,7 +176,7 @@ export function AccountSecurityView() {
               >
                 <Link
                   href="/forgot-password"
-                  className="inline-flex min-h-[44px] items-center rounded-[14px] border border-slate-300/80 bg-white/85 px-4 text-sm font-semibold text-link shadow-sm transition-colors duration-150 hover:border-slate-400 hover:bg-white hover:text-link-hover"
+                  className="inline-flex min-h-[44px] items-center rounded-[14px] border border-border bg-white px-4 text-sm font-semibold text-link shadow-sm transition-colors duration-150 hover:border-accent/45 hover:bg-accent-soft/35 hover:text-link-hover"
                 >
                   Request password reset
                 </Link>
@@ -223,7 +223,7 @@ export function AccountSecurityView() {
                   ) : null}
 
                   {mfaSecret ? (
-                    <div className="space-y-2.5 rounded-[14px] border border-white/90 bg-white/80 p-4 text-xs shadow-sm">
+                    <div className="space-y-2.5 rounded-[14px] border border-border/75 bg-canvas/70 p-4 text-xs shadow-sm">
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-semibold text-foreground">Base32 Secret</p>
                         <Button variant="outline" size="sm" onClick={handleCopySecret}>
@@ -235,7 +235,7 @@ export function AccountSecurityView() {
                           {copiedSecret ? 'Copied' : 'Copy'}
                         </Button>
                       </div>
-                      <p className="break-all rounded-[11px] border border-slate-200/90 bg-white px-3 py-2.5 font-mono text-foreground">
+                      <p className="break-all rounded-[11px] border border-border bg-white px-3 py-2.5 font-mono text-foreground">
                         {mfaSecret.secretBase32}
                       </p>
                       <p className="pt-1 font-semibold text-foreground">Authenticator URI</p>

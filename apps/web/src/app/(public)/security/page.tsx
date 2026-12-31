@@ -25,7 +25,7 @@ const IMPLEMENTED_CONTROLS = [
   },
   {
     title: 'Tenant isolation',
-    tint: 'tint-mint',
+    tint: 'tint-teal',
     points: [
       'OrgRoleGuard enforces deny-by-default permissions using :organizationId strictly from the route URL (never headers or request body).',
       'Suspended organizations are rejected immediately across workspace routes.',
@@ -35,7 +35,7 @@ const IMPLEMENTED_CONTROLS = [
   },
   {
     title: 'MFA',
-    tint: 'tint-butter',
+    tint: 'tint-blue',
     points: [
       'RFC 6238 6-digit TOTP codes (30-second window) with no third-party QR code library bundled.',
       'Secrets are encrypted at rest with AES-256-GCM, and mfa_last_used_step blocks code replay.',
@@ -45,7 +45,7 @@ const IMPLEMENTED_CONTROLS = [
   },
   {
     title: 'Audit history',
-    tint: 'tint-rose',
+    tint: 'tint-lavender',
     points: [
       'PostgreSQL trigger audit_events_append_only blocks UPDATE and DELETE on audit_events, which intentionally has no cascading foreign keys.',
       'PostgreSQL trigger program_versions_immutable blocks UPDATE on saved program_versions rows so rule snapshots cannot be altered.',
@@ -106,7 +106,7 @@ export default function SecurityPage() {
         <PrivateStaysPrivateSection />
 
         <section aria-labelledby="not-claimed-heading" className="scroll-reveal">
-          <div className="glass tint-butter shape-cut p-6 sm:p-8">
+          <div className="glass tint-pale shape-cut p-6 sm:p-8">
             <h2
               id="not-claimed-heading"
               className="pr-12 font-display text-[26px] font-extrabold tracking-[-0.03em] text-foreground sm:text-[30px]"
