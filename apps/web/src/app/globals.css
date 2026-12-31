@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base: 233 237 242;
+  --background: 233 237 242;
+  --surface: 255 255 255;
+  --foreground: 27 34 51;
+  --muted: 74 84 104;
+  --accent: 36 59 94;
+  --accent-hover: 19 36 68;
+  --accent-soft: 223 231 243;
+  --link: 39 64 107;
+  --link-hover: 19 36 68;
+  --warn-text: 138 75 42;
+  --border: 203 213 225;
+  --blob-blue: 169 194 236;
+  --blob-mint: 174 220 200;
+  --blob-lilac: 201 187 232;
+  --blob-sand: 245 205 180;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--foreground));
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #243b5e;
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+/* Frosted glass surfaces (UI_MASTER.md v2 §2.2) */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 24px 60px rgba(31, 45, 75, 0.11);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-radius: 24px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.glass-solid {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 16px 40px rgba(31, 45, 75, 0.08);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-radius: 18px;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-solid {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+/* Mobile low-end performance fallback (UI_MASTER.md v2 §11):
+ * Placed BEFORE .tint-* so tinted glass cards retain their pastel overrides. */
+@media (max-width: 760px) {
+  .glass,
+  .glass-solid {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Tints declared AFTER .glass so they override the glass background */
+.tint-peri {
+  background: rgba(199, 208, 245, 0.42);
+}
+
+.tint-mint {
+  background: rgba(196, 231, 216, 0.45);
+}
+
+.tint-peach {
+  background: rgba(250, 217, 196, 0.45);
+}
+
+.tint-rose {
+  background: rgba(244, 210, 222, 0.45);
+}
+
+.tint-butter {
+  background: rgba(247, 234, 187, 0.45);
+}
+
+/* Shape vocabulary (UI_MASTER.md v2 §2.6) */
+.shape-arch {
+  border-radius: 200px 200px 22px 22px;
+}
+
+.shape-hex {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  border-radius: 0;
+}
+
+.shape-ticket {
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.shape-cut {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 0 100%);
+}
+
+.shape-band {
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+}
+
+.shape-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  border: 5px solid #7fc3a8;
+}
+
+.shape-diamond {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+}
+
+/* Motion (UI_MASTER.md v2 §2.8) */
+@keyframes sentinel-blob-drift {
+  to {
+    transform: translate(40px, 60px) rotate(20deg);
+  }
+}
+
+@keyframes sentinel-float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes sentinel-rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes sentinel-hero-rise {
+  from {
+    opacity: 0.92;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes sentinel-sweep {
+  60%,
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.blob-drift {
+  opacity: 0.78;
+  filter: blur(36px);
+  animation: sentinel-blob-drift 18s ease-in-out infinite alternate;
+}
+
+.blob-static {
+  opacity: 0.78;
+  filter: blur(36px);
+}
+
+.hero-rise {
+  animation: sentinel-hero-rise 0.55s ease-out both;
+}
+
+.hero-rise-panel {
+  animation: sentinel-hero-rise 0.65s 0.08s ease-out both;
+}
+
+.float-soft {
+  animation: sentinel-float 9s ease-in-out infinite alternate;
+}
+
+.scan-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%);
+  animation: sentinel-sweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.lift-hover {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lift-hover:hover {
+  transform: translateY(-4px);
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: sentinel-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Native <dialog> scroll containment and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(27, 34, 51, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+/* Responsive stacked card tables below 640px while preserving table semantics */
+@media (max-width: 639px) {
+  .sentinel-responsive-table {
+    border-collapse: collapse;
+  }
+
+  .sentinel-responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sentinel-responsive-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .sentinel-responsive-table tbody tr {
+    display: block;
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.92);
+    padding: 0.25rem 0;
+  }
+
+  .sentinel-responsive-table tbody td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    padding: 0.5rem 0.875rem;
+    max-width: none;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .sentinel-responsive-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .sentinel-responsive-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Project Sentinel</title><script src="./support.js"></script></head><body><x-dc>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9edf2}a{color:#27406b;text-decoration:none}a:hover{color:#132444}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.03em;line-height:1.12}h2{font-size:clamp(28px,4vw,40px)}p{line-height:1.65;color:#4a5468}
+.g{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(31,45,75,.11);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border-radius:24px}
+.w{max-width:1120px;margin:0 auto;padding:112px 20px 0}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:#243b5e;font-weight:600;transition:transform .25s,box-shadow .25s}a.b,a.b:hover{color:#fff}.b:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(36,59,94,.28)}
+.o{position:absolute;filter:blur(36px);animation:d 18s ease-in-out infinite alternate}
+.peri{background:rgba(199,208,245,.42)}.mint{background:rgba(196,231,216,.45)}.peach{background:rgba(250,217,196,.45)}.rose{background:rgba(244,210,222,.45)}.butter{background:rgba(247,234,187,.45)}
+.scan{position:relative;overflow:hidden}.scan::after{content:"";position:absolute;inset:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%);animation:sc 7s ease-in-out infinite}@keyframes sc{60%,100%{transform:translateX(420%)}}
+.hex{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);border-radius:0!important}.arch{border-radius:200px 200px 22px 22px!important}.cut{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%)}.leaf{border-radius:80px 12px 80px 12px!important}
+.tk{-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.band{margin-top:112px;padding:1px 0 100px;clip-path:polygon(0 4%,100% 0,100% 96%,0 100%)}
+.f{animation:f 9s ease-in-out infinite alternate}.lift{transition:transform .3s}.lift:hover{transform:translateY(-4px)}
+button{font:600 15px Inter;min-height:44px;padding:0 20px;border-radius:11px;border:0;cursor:pointer;background:transparent;color:#4a5468}
+details summary{cursor:pointer;min-height:60px;display:flex;align-items:center;font-weight:600}
+@keyframes d{to{transform:translate(40px,60px) rotate(20deg)}}@keyframes f{to{transform:translateY(-10px)}}@keyframes r{from{opacity:0;transform:translateY(24px)}}
+@supports (animation-timeline:view()){.rv{animation:r linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media(max-width:760px){.nav{display:none}.w{padding-top:72px}.b{width:100%;box-sizing:border-box}header .b{width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></helmet>
+<div style="position:relative;overflow:hidden;background:#e9edf2;color:#1b2233;font:400 16px Inter,sans-serif">
+<div class="o" style="width:520px;height:440px;background:#aedcc8;border-radius:42% 58% 60% 40%;right:-90px;top:-60px"></div>
+<div class="o" style="width:300px;height:300px;background:#a9c2ec;border-radius:50%;right:30%;top:380px"></div>
+<div class="o" style="width:380px;height:460px;background:#c9bbe8;border-radius:60% 40%;left:-160px;top:520px"></div>
+<div class="o" style="width:340px;height:340px;background:#f5cdb4;border-radius:45% 55%;right:-80px;top:760px"></div>
+<div class="o" style="width:420px;height:300px;background:#a9c2ec;border-radius:55% 45%;left:12%;top:1420px"></div>
+<div class="o" style="width:300px;height:320px;background:#aedcc8;border-radius:50%;right:8%;top:1600px"></div>
+<div class="o" style="width:380px;height:380px;background:#c9bbe8;border-radius:40% 60%;left:-90px;top:2050px"></div>
+<div class="o" style="width:360px;height:300px;background:#f5cdb4;border-radius:50%;right:4%;top:2500px"></div>
+<div class="o" style="width:320px;height:320px;background:#a9c2ec;border-radius:60% 40%;left:20%;top:3000px"></div>
+<div class="o" style="width:420px;height:320px;background:#c9bbe8;border-radius:50%;right:-60px;top:3400px"></div>
+<div style="position:relative;padding-bottom:28px">
+<div style="padding:16px 16px 0;position:sticky;top:0;z-index:5"><header class="g" style="max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:18px"><b style="font:800 19px Manrope">◈ Sentinel</b><nav class="nav" style="display:flex;gap:32px;font-weight:500"><a href="#programs">Programs</a><a href="#how">How it works</a><a href="#workspace">Workspace</a><a href="#faq">FAQ</a></nav><span style="display:flex;gap:18px;align-items:center"><a href="#" class="nav">Sign in</a><a class="b" href="#start" style="min-height:44px;padding:0 18px">Get started</a></span></header></div>
+
+<section class="w" style="padding-top:88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center">
+<div style="animation:r .8s both"><p style="font-weight:600;color:#27406b">Bug bounty for software teams and researchers</p>
+<h1 style="font-size:clamp(42px,5.6vw,68px);margin:18px 0 22px;font-weight:800">Hear about the flaw before it hurts.</h1>
+<p style="font-size:19px;max-width:480px">Invite researchers to test what you choose, under rules you set. Every report arrives privately, in one place.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:34px"><a class="b" href="#start">Create demo account</a><a href="#programs" style="font-weight:600">Browse sample programs →</a></div>
+<p style="font-size:13px;margin-top:20px">Demo with sample data. Not open for real reports.</p></div>
+<div style="animation:r 1s .15s both"><div class="g scan" style="padding:26px">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#4a5468"><span>Report SEN-042 · Sample</span><b style="color:#8a4b2a">High severity</b></div>
+<h3 style="font-size:25px;margin:14px 0 22px">Invoice of another user opens by changing its ID</h3>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:13px"><span style="border-top:4px solid #243b5e;padding-top:8px">Submitted</span><span style="border-top:4px solid #243b5e;padding-top:8px">Triage</span><span style="border-top:4px solid #243b5e;padding-top:8px;font-weight:600">Accepted</span><span style="border-top:4px solid rgba(36,59,94,.16);padding-top:8px;color:#4a5468">Resolved</span></div>
+<div style="margin-top:22px;background:rgba(255,255,255,.6);border-radius:14px;padding:16px;font:13px/1.8 ui-monospace,monospace">GET /invoices/1042 → 200<br><span style="color:#8a4b2a">expected 403: belongs to another account</span></div></div>
+<div class="g f" style="margin:-8px -6px 0 48px;position:relative;padding:18px 20px;border-radius:18px"><b>Security team</b><p style="font-size:14px">Reproduced on our side. Thank you, a fix is being prepared.</p></div></div>
+</section>
+
+<section class="w rv"><h2>New to bug bounties?</h2><p style="margin-top:14px;max-width:720px;font-size:18px">A company publishes what may be tested and under which rules. Researchers look for security flaws and report them privately. The company checks each report, fixes the problem and may pay a reward. You can run a program in three ways.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px;align-items:end;text-align:center">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="3"><div class="g {{t.k}}" style="padding:70px 30px 34px"><h3 style="font-size:23px">{{t.n}}</h3><p style="margin-top:12px">{{t.d}}</p><p style="margin-top:18px;font-size:14px"><b>Who can join:</b> {{t.who}}<br><b>Cash reward:</b> {{t.pay}}</p></div></sc-for></div></section>
+
+<div class="band peach"><section class="w" style="padding-top:88px"><h2>What researchers report</h2><p style="margin-top:12px">Common kinds of flaw. Each program decides which ones count.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px 40px;margin-top:36px">
+<sc-for list="{{bugs}}" as="b" hint-placeholder-count="6"><div style="display:flex;gap:18px"><span class="hex" style="width:56px;height:50px;flex:none;background:{{b.c}};display:flex;align-items:center;justify-content:center;font:600 15px ui-monospace,monospace">{{b.i}}</span><div><h3 style="font-size:19px">{{b.n}}</h3><p style="font-size:15px;margin-top:4px">{{b.d}}</p></div></div></sc-for></div></section></div>
+
+<section id="how" class="w rv"><h2>One report, four moments</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:44px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><div><div style="display:flex;align-items:center;gap:12px"><span class="g hex {{s.k}}" style="width:64px;height:58px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 18px Manrope">{{s.n}}</span><span style="flex:1;height:2px;background:rgba(36,59,94,.18)"></span></div><h3 style="font-size:20px;margin:22px 0 8px">{{s.t}}</h3><p>{{s.d}}</p></div></sc-for></div></section>
+
+<section class="w rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px;align-items:start"><div class="g cut" style="padding:38px 34px"><h2 style="font-size:30px;margin-bottom:12px">What a good report contains</h2><sc-for list="{{parts}}" as="p" hint-placeholder-count="5"><div style="padding:14px 0;border-bottom:1px dashed rgba(36,59,94,.25)"><b>{{p.t}}</b><p style="font-size:14px">{{p.s}}</p></div></sc-for><p style="font-size:14px;margin-top:16px">Used AI to help? Check the finding yourself before you send it.</p></div>
+<div><h2 style="font-size:30px">What each status means</h2><div style="margin-top:20px;border-left:2px solid #b4a6e0"><sc-for list="{{states}}" as="x" hint-placeholder-count="8"><div style="position:relative;padding:11px 0 11px 30px"><span style="position:absolute;left:-10px;top:15px;width:14px;height:14px;transform:rotate(45deg);border:2px solid #fff;background:{{x.c}}"></span><b>{{x.t}}</b><p style="font-size:14px">{{x.s}}</p></div></sc-for></div></div></section>
+
+<section id="programs" class="w rv"><h2>Know the scope before you start</h2><p style="margin:12px 0 30px">Fictional programs, shown as examples.</p><div class="g" style="padding:8px">
+<sc-for list="{{programs}}" as="p" hint-placeholder-count="3"><a href="#" class="lift tk {{p.t}}" style="margin:8px 6px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:20px;border-radius:18px;color:#1b2233"><span style="width:48px;height:48px;border-radius:14px;background:{{p.c}};display:flex;align-items:center;justify-content:center;font:800 19px Manrope">{{p.l}}</span><span style="flex:1 1 200px"><b style="font:800 19px Manrope">{{p.n}}</b><br><span style="font-size:14px;color:#4a5468">{{p.k}}</span></span><span style="flex:1 1 200px;color:#4a5468">{{p.s}}</span><b style="flex:0 0 150px">{{p.r}}</b><span style="color:#27406b;font-weight:600">View →</span></a></sc-for></div></section>
+
+<section id="inside" class="w rv"><h2>Everything a researcher needs, on one page</h2><p style="margin:12px 0 32px">Try the sample program: pick an address to see whether it may be tested.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px">
+<div class="g peri" style="padding:28px"><h3 style="font-size:22px;margin-bottom:16px">Scope check</h3><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{assets}}" as="a" hint-placeholder-count="4"><button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="text-align:left;font:500 14px ui-monospace,monospace;background:{{a.bg}};color:#1b2233;min-height:48px">{{a.h}}</button></sc-for></div>
+<div aria-live="polite" style="margin-top:18px;border-radius:16px;padding:18px;background:{{res.bg}}"><b style="font:800 20px Manrope">{{res.mark}} {{res.t}}</b><p style="font-size:14px;margin-top:4px">{{res.d}}</p></div></div>
+<div class="g" style="padding:28px"><h3 style="font-size:22px">Rewards by severity</h3><p style="font-size:14px;margin:4px 0 18px">Sample amounts, set by each company.</p>
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4"><div class="lift {{l.k}}" style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;border-radius:14px;margin:0 0 8px {{l.in}}"><span><b>{{l.n}}</b><br><span style="font-size:13px;color:#4a5468">{{l.e}}</span></span><b style="font:800 17px Manrope;white-space:nowrap">{{l.r}}</b></div></sc-for></div>
+<div class="g mint" style="padding:28px"><h3 style="font-size:22px;margin-bottom:8px">Response targets</h3><sc-for list="{{targets}}" as="t" hint-placeholder-count="3"><div style="display:flex;gap:18px;align-items:center;padding:10px 0"><b style="font:800 28px Manrope;width:68px;height:68px;flex:none;border-radius:50%;border:5px solid #7fc3a8;display:flex;align-items:center;justify-content:center">{{t.n}}</b><span>{{t.d}}</span></div></sc-for><p style="font-size:13px;margin-top:12px">Targets in business days, not guarantees.</p></div>
+<div class="g butter cut" style="padding:28px"><h3 style="font-size:22px;margin-bottom:14px">Testing rules</h3><b>Do</b><p>Use your own test accounts. Stop as soon as you have proof. Report privately.</p><b style="display:block;margin-top:16px">Don’t</b><p>Read or keep other people’s data. Disrupt the service. Trick staff or customers.</p><p style="margin-top:16px;font-size:14px">Each program publishes its own legal safe harbor terms. Read them before testing.</p></div>
+</div></section>
+
+<section id="workspace" class="w rv"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end"><h2>A workspace for each side</h2><div class="g" style="display:flex;padding:5px;border-radius:16px"><button onClick="{{showTeam}}" aria-pressed="{{isTeam}}" style="background:{{teamBg}}">Company</button><button onClick="{{showRes}}" aria-pressed="{{isRes}}" style="background:{{resBg}}">Researcher</button></div></div>
+<div class="g" style="margin-top:28px;display:flex;flex-wrap:wrap;overflow:hidden"><div style="flex:1 1 440px;padding:28px"><h3 style="font-size:22px;margin-bottom:12px">{{viewTitle}}</h3><sc-for list="{{rows}}" as="r" hint-placeholder-count="4"><div style="display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(36,59,94,.12)"><span style="flex:1;font-weight:500">{{r.t}}</span><span style="color:#4a5468">{{r.s}}</span></div></sc-for></div>
+<div style="flex:1 1 300px;padding:28px;background:rgba(255,255,255,.42)"><h3 style="font-size:19px;margin-bottom:10px">{{sideTitle}}</h3><p>{{sideText}}</p></div></div></section>
+
+<section class="w rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center"><div><h2>Private stays private</h2><p style="margin-top:18px;font-size:18px">A report is visible to the person who sent it and the team it was sent to. Other companies and researchers never see it.</p><p style="margin-top:14px">Platform staff need a recorded reason to look.</p></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:0"><div class="g" style="padding:18px 28px"><b>Researcher</b></div><span style="width:2px;height:34px;background:#7f93b3"></span><div class="g rose" style="padding:30px 36px;text-align:center;border:2px solid #fff"><h3 style="font-size:22px">Private report</h3><p style="font-size:14px">Files are scanned before download</p></div><span style="width:2px;height:34px;background:#7f93b3"></span><div class="g" style="padding:18px 28px"><b>That program’s team</b></div></div></section>
+
+<section class="w rv" style="text-align:center"><h2>Who does what in a company team</h2><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:36px"><sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><div class="g {{r.k}}" style="width:250px;height:250px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;padding:0 24px;box-sizing:border-box"><h3 style="font-size:19px">{{r.t}}</h3><p style="font-size:14px;margin-top:8px">{{r.s}}</p></div></sc-for></div></section>
+
+<section id="faq" class="w rv" style="max-width:760px"><h2 style="margin-bottom:24px">Questions</h2><div class="g" style="padding:4px 26px"><sc-for list="{{faq}}" as="f" hint-placeholder-count="4"><details style="border-bottom:1px solid rgba(36,59,94,.1)"><summary>{{f.q}}</summary><p style="padding-bottom:20px">{{f.a}}</p></details></sc-for></div></section>
+
+<section id="start" class="w rv"><div class="g peach" style="padding:56px 28px;text-align:center"><h2>Start with one program.</h2><p style="margin:14px 0 28px">Choose company or researcher after you sign up.</p><a class="b" href="#">Create demo account</a></div></section>
+
+<div style="padding:28px 16px 0"><footer class="g" style="max-width:1080px;margin:0 auto;padding:36px 30px 24px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px"><div><b style="font:800 19px Manrope">◈ Sentinel</b><p style="font-size:14px;margin-top:8px">Authorized security research.</p></div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:10px"><b>{{c.h}}</b><a href="#">{{c.a}}</a><a href="#">{{c.b}}</a></div></sc-for></div><p style="font-size:13px;border-top:1px solid rgba(36,59,94,.12);padding-top:18px;margin-top:28px">© 2026 Project Sentinel · Demo with sample data · Not open for real vulnerability reports</p></footer></div>
+</div></div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7900}}'>
+class Component extends DCLogic {
+state={res:false,a:0};
+renderVals(){
+const x=this.state.res,r=(t,s)=>({t,s}),s=(n,t,d)=>({n,t,d,k:['peri','mint','butter','peach'][n-1]}),f=(q,a)=>({q,a}),c=(h,a,b)=>({h,a,b}),p=(l,c,n,k,s,r)=>({l,c,n,k,s,r,t:{N:'peri',H:'mint',L:'rose'}[l]});
+const list=[['app.northwind.example',1,'In scope','Web app. Eligible for rewards.'],['api.northwind.example',1,'In scope','API. Use your own test accounts.'],['blog.northwind.example',0,'Out of scope','Do not test this address.'],['payments.partner.example',0,'Third party','Owned by another company. Do not test.']],cur=list[this.state.a];
+const o=(t,s,c,k)=>({t,s,c,k});
+return {types:[{n:'Disclosure program',d:'A safe, official way to report problems.',who:'Anyone',pay:'No',k:'arch mint'},{n:'Public bounty',d:'Open testing with rewards for valid findings.',who:'Any registered researcher',pay:'Yes',k:'arch peri'},{n:'Private program',d:'A smaller, chosen group tests sensitive systems.',who:'By invitation',pay:'Set by program',k:'arch rose'}],
+bugs:[['ID','Broken access control','Seeing or changing another person’s data.','#c7d0f5'],['SQL','Injection','Input that makes a database or server run commands.','#c4e7d8'],['JS','Cross-site scripting','A script that runs in other users’ browsers.','#f7eabb'],['PW','Weak sign-in','Ways to take over an account or skip a check.','#f4d2de'],['KEY','Exposed secrets','Keys, passwords or private files left open.','#d9ccf0'],['CFG','Unsafe setup','Default settings or debug pages reachable online.','#c5e3ee']].map(v=>({i:v[0],n:v[1],d:v[2],c:v[3]})),
+parts:[o('Clear title','What is wrong, in one line.'),o('Affected asset','The exact address or app, inside the scope.'),o('Impact','What an attacker could actually do.'),o('Steps to reproduce','Numbered, so the team can repeat them.'),o('Evidence','Screenshots or requests, without other people’s data.')],
+states:[o('Submitted','Received, not yet reviewed.','#a9c2ec'),o('In triage','Being checked. Not yet accepted.','#c9bbe8'),o('Needs information','The team has a question for you.','#f0d27a'),o('Accepted','Confirmed as a valid issue.','#7fc3a8'),o('Resolved','Fixed by the team.','#5ea98c'),o('Duplicate','Someone reported it earlier.','#f5b98f'),o('Informative or out of scope','Noted, but not eligible.','#c2c9d6'),o('Disputed','You asked for a second review, within 14 days.','#e9a3b8')],
+roles:[o('Owner or admin','Manages the company, members and programs.','','peri'),o('Program manager','Runs scope, rules and reports.','','mint'),o('Triage analyst','Checks reports and talks to researchers.','','butter'),o('Reward approver','Approves rewards and tracks payment.','','rose')],
+assets:list.map((v,i)=>({h:v[0],on:i===this.state.a,bg:i===this.state.a?'#fff':'rgba(255,255,255,.4)',pick:()=>this.setState({a:i})})),res:{t:cur[2],d:cur[3],mark:cur[1]?'✓':'✕',bg:cur[1]?'#d4eee0':'#f8dcd2'},
+levels:[['Critical','Account takeover','$1,500 – 3,000','rose','0'],['High','Reading others’ data','$700 – 1,500','peach','10px'],['Medium','Missing login limits','$250 – 700','butter','20px'],['Low','Minor information leak','$100 – 250','mint','30px']].map(v=>({n:v[0],e:v[1],r:v[2],k:v[3],in:v[4]})),
+targets:[{n:3,d:'days to first reply'},{n:10,d:'days to triage decision'},{n:10,d:'days to reward decision after acceptance'}],
+isTeam:!x,isRes:x,teamBg:x?'transparent':'#fff',resBg:x?'#fff':'transparent',showTeam:()=>this.setState({res:false}),showRes:()=>this.setState({res:true}),
+viewTitle:x?'My reports':'Triage inbox',
+rows:x?[r('Invoice opens by changing its ID','Accepted'),r('Login has no attempt limit','Needs your reply'),r('Script runs in product reviews','In triage'),r('Server version shown in errors','Resolved')]:[r('Password reset can take over accounts','Critical · New'),r('Invoice opens by changing its ID','High · Accepted'),r('Login has no attempt limit','Medium · Waiting'),r('Server version shown in errors','Low · Resolved')],
+sideTitle:x?'Always know what is next':'Notes only your team sees',
+sideText:x?'Each report shows its status, the team’s replies and the rules version you accepted.':'Discuss severity and fixes internally. These notes are marked clearly and never shown to the researcher.',
+steps:[s('1','Set the scope','The company proves ownership and says what may be tested.'),s('2','Send the report','The researcher adds steps and evidence.'),s('3','Review it','The team confirms it and rates how serious it is.'),s('4','Close the loop','The fix and any reward are recorded.')],
+programs:[p('N','#cfdded','Northwind','Public program','Web app, API','$100 – 3,000'),p('H','#d5e5db','Harbor Health','Disclosure only','Patient portal','No cash reward'),p('L','#e0dbee','Ledgerly','Private program','Payments API','By invitation')],
+faq:[f('Can I test any website?','No. Only assets listed in a published program, under its rules.'),f('Does Sentinel scan systems?','No. People do the research.'),f('Does Sentinel hold reward money?','No. It records the decision and payment status.'),f('What if two people report the same flaw?','The team reviews and links the duplicate.')],
+cols:[c('Product','Programs','How it works'),c('Researchers','Create account','Sign in'),c('Companies','Start a program','Team workspace'),c('Security','Report privacy','Testing rules')]};
+}}
+</script></body></html>
